@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EZ Garage value proposition video</title>
+<style>
+/*
+  VOICE   Calm, corporate, confident. Says why the solution exists before what it does.
+  IDEA    A well-run parts room: scattered purchasing gets labelled, ruled and put in its place.
+  PICTURE Thin-line diagrams of locations and suppliers that untangle into one connected program.
+  COLOUR  White stage, charcoal type and lines, EZ Garage red only for focus and flow.
+  TYPE    Archivo 600 headings, Inter body, same as the website. Hairline rules, no cards.
+  LAYOUT  1920x1080 stage scaled to fit; page around it holds controls and the voiceover script.
+*/
+@font-face { font-family: 'Archivo'; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+:root {
+  color-scheme: light dark;
+  --red: #e2211c; --char: #231f20; --muted: #5d5a5a; --line: #dcdad8; --line-2: #c9c6c3; --gray: #f4f3f2;
+  --bg: light-dark(#f4f3f2, #161415); --ink: light-dark(#231f20, #f2f1f0); --sub: light-dark(#5d5a5a, #b9b5b4); --rule: light-dark(#dcdad8, #3a3637);
+  --head: 'Archivo', 'Helvetica Neue', Arial, sans-serif; --body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip }
+.page { max-width: 1240px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) max(4vw, 16px) 64px }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px }
+.top h1 { font: 600 clamp(24px, 3vw, 34px)/1.1 var(--head); letter-spacing: -.02em; margin: 0 }
+.top p { margin: 6px 0 0; color: var(--sub) }
+.meta { color: var(--sub); font-size: 14px }
+
+/* Player */
+.player { background: #fff; border: 1px solid var(--rule); }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; cursor: pointer }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; color: var(--char); font-family: var(--body); background: #fff; overflow: hidden }
+.controls { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-top: 1px solid var(--line); background: #fff; color: var(--char) }
+.cbtn { flex: none; min-width: 44px; height: 44px; padding: 0 14px; border: 1.5px solid var(--char); background: var(--char); color: #fff; font: 600 14px/1 var(--body); border-radius: 2px }
+.cbtn.line { background: transparent; color: var(--char) }
+.cbtn:focus-visible, input:focus-visible, .cue:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+.scrub { flex: 1; accent-color: var(--red); height: 44px; margin: 0 }
+.time { flex: none; font: 500 14px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap }
+.bigplay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.55); border: 0; width: 100%; transition: opacity .3s }
+.bigplay span { display: inline-flex; align-items: center; gap: 12px; background: var(--char); color: #fff; font: 600 18px/1 var(--body); padding: 18px 26px; border-radius: 2px }
+.bigplay span::before { content: ''; border-left: 14px solid var(--red); border-top: 9px solid transparent; border-bottom: 9px solid transparent }
+.bigplay[hidden] { display: none }
+
+/* Notes below */
+.below { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 48px; margin-top: 36px }
+.below h2 { font: 600 22px/1.2 var(--head); letter-spacing: -.01em; margin: 0 0 6px }
+.below .note { color: var(--sub); margin: 0 0 14px; font-size: 15px }
+.cue { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; width: 100%; text-align: left; padding: 12px 0 12px 12px; border: 0; border-top: 1px solid var(--rule); border-left: 2px solid transparent; background: none; color: var(--ink); font: 400 16px/1.5 var(--body); cursor: pointer; transition: border-color .3s, background .3s }
+.cue b { font-weight: 500; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap }
+.cue.on { border-left-color: var(--red) }
+.cue.on b { color: var(--ink) }
+.side p { margin: 0 0 12px; color: var(--sub); font-size: 15px }
+.side code { font-size: 13px; overflow-wrap: anywhere; color: var(--ink) }
+.side ul { margin: 0 0 12px; padding-left: 18px; color: var(--sub); font-size: 15px }
+@media (max-width: 800px) { .below { grid-template-columns: minmax(0, 1fr) } .cue { grid-template-columns: 6em minmax(0, 1fr) } }
+
+/* Stage content: everything in 1920x1080 coordinates */
+.s { position: absolute; will-change: opacity, transform }
+.kick { left: 120px; top: 96px; font: 500 24px/1.3 var(--body); color: var(--muted); display: flex; align-items: center; gap: 14px }
+.kick::before { content: ''; width: 26px; height: 3px; background: var(--red) }
+.h { font-family: var(--head); font-weight: 600; letter-spacing: -.02em; line-height: 1.06; margin: 0 }
+.xl { font-size: 84px }
+.lg { font-size: 68px }
+.md { font-size: 46px; line-height: 1.12 }
+.p { font-size: 30px; line-height: 1.45; color: var(--muted) }
+.row { left: 120px; width: 760px; height: 84px; border-top: 1.5px solid var(--line-2); display: flex; align-items: center; font: 500 30px/1.25 var(--body); color: var(--char) }
+.row i { font-style: normal; width: 10px; height: 10px; background: var(--red); margin-right: 22px; flex: none }
+.state { font: 500 34px/1.35 var(--head); padding-left: 26px; border-left: 3px solid var(--red); color: var(--char) }
+.col h3 { font: 600 40px/1.12 var(--head); letter-spacing: -.015em; margin: 0 0 18px }
+.col p { margin: 0; font-size: 27px; line-height: 1.45; color: var(--muted) }
+.col .tag { font: 500 22px/1 var(--body); color: var(--red); margin: 0 0 18px }
+.step { width: 320px; text-align: center; font: 500 27px/1.3 var(--body); color: var(--char) }
+.val h3 { font: 600 52px/1 var(--head); letter-spacing: -.02em; margin: 0 0 18px }
+.val p { margin: 0; font-size: 26px; line-height: 1.45; color: var(--muted) }
+.val::before { content: ''; display: block; width: 40px; height: 4px; background: var(--red); margin-bottom: 26px }
+.rail { left: 120px; right: 120px; top: 994px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px }
+.rail div { font: 500 19px/1 var(--body); color: #9a9696; transition: color .3s }
+.rail div.on { color: var(--char) }
+.rail u { display: block; height: 3px; background: var(--line); margin-bottom: 14px; text-decoration: none; position: relative }
+.rail u b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--char); width: 0 }
+.rail div.on u b { background: var(--red) }
+svg text { font-family: var(--body) }
+.render .page { padding: 0; max-width: none } .render .top, .render .controls, .render .below, .render .bigplay { display: none } .render .player { border: 0 }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>Why EZ Garage exists</h1>
+      <p>A short value proposition film: the challenges, the solution and the support behind it.</p>
+    </div>
+    <div class="meta">56 seconds · with voiceover · also works on mute</div>
+  </header>
+
+  <section class="player" aria-label="Video player">
+    <div class="frame" id="frame">
+      <div class="stage" id="stage" aria-hidden="true">
+        <!-- Chapter labels -->
+        <div class="s kick" data-in="0" data-out="16.6">The challenge</div>
+        <div class="s kick" data-in="17.2" data-out="25.0">Why EZ Garage exists</div>
+        <div class="s kick" data-in="25.6" data-out="34.0">How it works</div>
+        <div class="s kick" data-in="34.6" data-out="42.5">The support behind it</div>
+        <div class="s kick" data-in="43.0" data-out="50.0">The value</div>
+
+        <!-- Diagram for scenes 1 to 3 -->
+        <svg class="s" id="dia" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"></svg>
+
+        <!-- Scene 1 -->
+        <h2 class="s h xl" style="left:120px;top:250px;width:760px" data-in="0.5" data-out="7.6">Purchasing shouldn’t complicate your business.</h2>
+        <p class="s p" style="left:120px;top:664px;width:720px;margin:0" data-in="1.6" data-out="7.6">Service businesses buy tools, equipment and supplies from many suppliers, for many people, across many locations.</p>
+
+        <!-- Scene 2 -->
+        <h2 class="s h md" style="left:120px;top:196px;width:760px" data-in="8.2" data-out="16.6">What it looks like day to day</h2>
+        <div class="s row" style="top:300px" data-in="9.0" data-out="16.6"><i></i>Too much time spent placing orders</div>
+        <div class="s row" style="top:384px" data-in="10.0" data-out="16.6"><i></i>Running low on everyday shop supplies</div>
+        <div class="s row" style="top:468px" data-in="11.0" data-out="16.6"><i></i>Locations buying different products</div>
+        <div class="s row" style="top:552px" data-in="12.0" data-out="16.6"><i></i>Purchases that bypass budgets and approvals</div>
+        <div class="s row" style="top:636px;border-bottom:1.5px solid #c9c6c3" data-in="13.0" data-out="16.6"><i></i>No clear view of what was ordered or spent</div>
+        <div class="s state" style="left:120px;top:790px;width:760px" data-in="14.4" data-out="16.6">Your shops should focus on service. Not&nbsp;purchasing.</div>
+
+        <!-- Scene 3 -->
+        <h2 class="s h xl" style="left:120px;top:250px;width:780px" data-in="17.4" data-out="24.8">One connected purchasing solution.</h2>
+        <p class="s p" style="left:120px;top:520px;width:700px;margin:0" data-in="18.4" data-out="24.8">ISN developed EZ Garage to bring purchasing together across suppliers, users and locations, without asking you to build and manage the infrastructure yourself.</p>
+
+        <!-- Scene 4 -->
+        <h2 class="s h lg" style="left:120px;top:190px;width:1500px" data-in="25.8" data-out="33.8">Technology is only one part of the solution.</h2>
+        <p class="s p" style="left:120px;top:300px;width:1300px;margin:0" data-in="26.4" data-out="33.8">EZ Garage combines three connected capabilities, delivered by ISN.</p>
+        <svg class="s" id="s4line" width="1920" height="20" style="left:0;top:470px" data-in="26.4" data-out="33.8"><line x1="120" y1="10" x2="1800" y2="10" stroke="#dcdad8" stroke-width="2"/><line id="s4red" x1="120" y1="10" x2="1800" y2="10" stroke="#e2211c" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <div class="s col" style="left:120px;top:520px;width:500px" data-in="27.0" data-out="33.8"><p class="tag">Technology</p><h3>Digital purchasing technology</h3><p>A branded portal with an approved catalog, purchasing controls and order visibility.</p></div>
+        <div class="s col" style="left:710px;top:520px;width:500px" data-in="28.2" data-out="33.8"><p class="tag">Supply chain</p><h3>Product sourcing and distribution</h3><p>ISN sources and distributes the tools, equipment and supplies your teams rely on.</p></div>
+        <div class="s col" style="left:1300px;top:520px;width:500px" data-in="29.4" data-out="33.8"><p class="tag">People</p><h3>Customer support and program management</h3><p>Dedicated people who help your users and keep improving the program.</p></div>
+        <div class="s state" style="left:120px;top:860px;width:1400px" data-in="31.0" data-out="33.8">A business solution, enabled by technology.</div>
+
+        <!-- Scene 5 -->
+        <h2 class="s h lg" style="left:120px;top:190px;width:1500px" data-in="34.8" data-out="42.4">Support that goes beyond the portal.</h2>
+        <p class="s p" style="left:120px;top:300px;width:1300px;margin:0" data-in="35.4" data-out="42.4">ISN works alongside your team, from the first conversation through the life of the program.</p>
+        <svg class="s" id="tl" width="1920" height="60" viewBox="0 0 1920 60" style="left:0;top:540px" data-in="35.6" data-out="42.4"></svg>
+        <div class="s step" style="left:100px;top:620px" data-in="36.0" data-out="42.4">Understand your current process</div>
+        <div class="s step" style="left:450px;top:620px" data-in="37.0" data-out="42.4">Analyze opportunities</div>
+        <div class="s step" style="left:800px;top:620px" data-in="38.0" data-out="42.4">Develop the solution</div>
+        <div class="s step" style="left:1150px;top:620px" data-in="39.0" data-out="42.4">Implement it with you</div>
+        <div class="s step" style="left:1500px;top:620px" data-in="40.0" data-out="42.4">Keep improving over time</div>
+        <p class="s p" style="left:120px;top:830px;width:1680px;margin:0;font-size:27px" data-in="40.8" data-out="42.4">Dedicated customer service for everyday questions. Program management for growing networks.</p>
+
+        <!-- Scene 6 -->
+        <div class="s val" style="left:120px;top:200px;width:380px" data-in="43.4" data-out="50.0"><h3>Simplify</h3><p>Centralize purchasing and standardize approved products.</p></div>
+        <div class="s val" style="left:550px;top:200px;width:380px" data-in="44.0" data-out="50.0"><h3>Connect</h3><p>Link ordering, fulfillment and existing business systems where applicable.</p></div>
+        <div class="s val" style="left:980px;top:200px;width:380px" data-in="44.6" data-out="50.0"><h3>Control</h3><p>Set purchasing permissions, approvals and spend visibility.</p></div>
+        <div class="s val" style="left:1410px;top:200px;width:390px" data-in="45.2" data-out="50.0"><h3>Optimize</h3><p>Improve stocking, freight, product selection and total cost over time.</p></div>
+        <h2 class="s h xl" style="left:120px;top:640px;width:1600px" data-in="46.6" data-out="50.0">Less time managing purchases.<br>More time running your business.</h2>
+
+        <!-- Scene 7: original logo, unmodified -->
+        <img class="s" src="ez-garage-logo.png" alt="" style="left:580px;top:250px;width:760px;height:auto" data-in="50.6" data-out="99" data-rise="0">
+        <div class="s" style="left:0;width:1920px;top:640px;text-align:center" data-in="52.0" data-out="99"><span class="h" style="font-size:64px;display:block">Purchasing Simplified.</span></div>
+        <div class="s" style="left:0;width:1920px;top:740px;text-align:center;font:500 30px/1.3 var(--body);color:#5d5a5a" data-in="52.8" data-out="99">An ISN Solution.</div>
+
+        <div class="s rail" id="rail" data-in="0" data-out="50.0"></div>
+      </div>
+      <button class="bigplay" id="bigplay" aria-label="Play video"><span>Play</span></button>
+    </div>
+    <div class="controls">
+      <button class="cbtn" id="play" aria-label="Play">Play</button>
+      <button class="cbtn line" id="restart" aria-label="Restart from the beginning">Restart</button>
+      <button class="cbtn line" id="sound" aria-pressed="true">Sound on</button>
+      <audio id="vo" src="voiceover.mp3" preload="auto"></audio>
+      <input class="scrub" id="scrub" type="range" min="0" max="56" step="0.01" value="0" aria-label="Seek">
+      <span class="time" id="time">0:00 / 0:56</span>
+    </div>
+  </section>
+
+  <div class="below">
+    <section>
+      <h2>Voiceover</h2>
+      <p class="note">Narration plays with the film and can be turned off, since the film also works silently. Select a line to jump to that moment.</p>
+      <div id="cues"></div>
+    </section>
+    <aside class="side">
+      <h2>Notes</h2>
+      <ul>
+        <li>An illustrative motion graphic. It does not show actual platform screens or measured customer results.</li>
+        <li>Messaging follows the EZ Garage website content direction (v3, 11/30/2026).</li>
+        <li>The EZ Garage logo is the original file, shown unmodified.</li>
+        <li>The narration is a synthetic voice, placed so it can be replaced by a recorded voice on the same script.</li>
+      </ul>
+      <p>To place it on the website, embed this page in an iframe, or use the rendered MP4 (with narration) in a <code>&lt;video playsinline controls&gt;</code> tag. A silent MP4 is in the repository for autoplaying placements.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+  const DUR = 56;
+  const stage = document.getElementById('stage'), frame = document.getElementById('frame');
+  const cl = x => Math.max(0, Math.min(1, x));
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - ((-2 * x + 2) ** 3) / 2;
+  const eo = x => 1 - (1 - x) ** 3;
+  const P = (t, a, b, e = eio) => e(cl((t - a) / (b - a)));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  /* ---------- Diagram: fragmented purchasing that untangles ---------- */
+  const dia = document.getElementById('dia');
+  const gTangle = mk('g', {}, dia), gTags = mk('g', {}, dia), gOrg = mk('g', {}, dia), gPulse = mk('g', {}, dia), gNodes = mk('g', {}, dia), gLabels = mk('g', {}, dia);
+  const LW = 210, LH = 60, SW = 232, SH = 52;
+  const locs = [
+    { a: [1000, 250], b: [960, 370], name: 'Location 1' },
+    { a: [1110, 560], b: [960, 510], name: 'Location 2' },
+    { a: [990, 800], b: [960, 650], name: 'Location 3' },
+  ];
+  const sups = [
+    { a: [1560, 200], name: 'Supplier A', cat: 'Shop supplies' },
+    { a: [1650, 360], name: 'Supplier B', cat: 'Tire service tools' },
+    { a: [1430, 440], name: 'Supplier C', cat: 'TPMS and valves' },
+    { a: [1640, 600], name: 'Supplier D', cat: 'Wheel weights' },
+    { a: [1450, 720], name: 'Supplier E', cat: 'Tire repair' },
+    { a: [1620, 870], name: 'Supplier F', cat: 'Lifts and equipment' },
+  ];
+  sups.forEach((s, i) => s.b = [1558, 339 + i * 70]);
+  const ctr = (p, w, h) => [p[0] + w / 2, p[1] + h / 2];
+
+  // tangled order paths
+  const pairs = [[0,0],[0,2],[0,3],[0,5],[1,0],[1,1],[1,4],[1,5],[2,1],[2,2],[2,3],[2,4]];
+  const bends = [60,-90,140,-40,-120,80,-60,110,-150,50,90,-70];
+  const tangle = pairs.map(([l, s], i) => {
+    const [x1, y1] = ctr(locs[l].a, LW, LH), [x2, y2] = ctr(sups[s].a, SW, SH), k = bends[i];
+    return mk('path', { d: `M${x1} ${y1} C${x1 + 160} ${y1 + k} ${x2 - 160} ${y2 - k} ${x2} ${y2}`, fill: 'none', stroke: '#a19d9c', 'stroke-width': 1.6, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, gTangle);
+  });
+  const tagData = [['Phone order', 1240, 205], ['Email order', 1290, 380], ['Separate invoice', 1300, 655], ['Different pricing', 1235, 905], ['Another login', 1700, 528], ['Untracked spend', 1250, 520]];
+  const tags = tagData.map(([txt, x, y]) => {
+    const g = mk('g', { transform: `translate(${x} ${y})` }, gTags);
+    const w = txt.length * 10.4 + 28;
+    mk('rect', { x: -w / 2, y: -19, width: w, height: 38, fill: '#f4f3f2', stroke: '#c9c6c3' }, g);
+    const t = mk('text', { x: 0, y: 7, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 500, fill: '#5d5a5a' }, g); t.textContent = txt;
+    return g;
+  });
+
+  // organized paths (orthogonal), drawn after nodes settle
+  const HUB = { x: 1245, y: 482, w: 230, h: 116 };
+  const orgLoc = locs.map(l => { const y = l.b[1] + LH / 2; return mk('path', { d: `M${l.b[0] + LW} ${y} H1208 V540 H${HUB.x}`, fill: 'none', stroke: '#231f20', 'stroke-width': 1.8, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, gOrg); });
+  const orgSup = sups.map(s => { const y = s.b[1] + SH / 2; return mk('path', { d: `M${HUB.x + HUB.w} 540 H1515 V${y} H1558`, fill: 'none', stroke: '#231f20', 'stroke-width': 1.8, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, gOrg); });
+  const flows = [[0, 1, 0], [1, 3, .7], [2, 5, 1.4], [1, 0, 1.05], [0, 4, 1.75]].map(([l, s, off]) => {
+    const ly = locs[l].b[1] + LH / 2, sy = sups[s].b[1] + SH / 2;
+    const p = mk('path', { d: `M${locs[l].b[0] + LW} ${ly} H1208 V540 H1515 V${sy} H1558`, fill: 'none', stroke: 'none' }, gPulse);
+    return { p, len: 0, off, dot: mk('circle', { r: 7, fill: '#e2211c', opacity: 0 }, gPulse) };
+  });
+
+  // nodes
+  const node = (w, h, label) => {
+    const g = mk('g', {}, gNodes);
+    mk('rect', { x: 0, y: 0, width: w, height: h, fill: '#fff', stroke: '#231f20', 'stroke-width': 1.6 }, g);
+    const t = mk('text', { x: 18, y: h / 2 + 7, 'font-size': 20, 'font-weight': 500, fill: '#231f20' }, g); t.textContent = label;
+    return { g, t };
+  };
+  locs.forEach(l => Object.assign(l, node(LW, LH, l.name)));
+  sups.forEach(s => {
+    Object.assign(s, node(SW, SH, s.name));
+    s.t2 = mk('text', { x: 18, y: SH / 2 + 7, 'font-size': 20, 'font-weight': 500, fill: '#231f20', opacity: 0 }, s.g); s.t2.textContent = s.cat;
+  });
+  const hub = mk('g', { opacity: 0 }, gNodes);
+  mk('rect', { x: HUB.x, y: HUB.y, width: HUB.w, height: HUB.h, fill: '#231f20' }, hub);
+  mk('rect', { x: HUB.x, y: HUB.y, width: HUB.w, height: 5, fill: '#e2211c' }, hub);
+  const ht = mk('text', { x: HUB.x + HUB.w / 2, y: HUB.y + 60, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 600, fill: '#fff', style: 'font-family:Archivo,Arial,sans-serif;letter-spacing:-.02em' }, hub); ht.textContent = 'EZ Garage';
+  const hs = mk('text', { x: HUB.x + HUB.w / 2, y: HUB.y + 90, 'text-anchor': 'middle', 'font-size': 17, fill: '#cfcccb' }, hub); hs.textContent = 'Purchasing solution';
+  const lab1 = mk('text', { x: 960, y: 322, 'font-size': 19, 'font-weight': 500, fill: '#5d5a5a', opacity: 0 }, gLabels); lab1.textContent = 'Your locations and users';
+  const lab2 = mk('text', { x: 1790, y: 312, 'text-anchor': 'end', 'font-size': 19, 'font-weight': 500, fill: '#5d5a5a', opacity: 0 }, gLabels); lab2.textContent = 'Approved catalog, sourced by ISN';
+  const lab3 = mk('text', { x: HUB.x + HUB.w / 2, y: 640, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 500, fill: '#5d5a5a', opacity: 0 }, gLabels); lab3.textContent = 'Supported by ISN people';
+
+  /* ---------- Scene 5 timeline ---------- */
+  const tl = document.getElementById('tl');
+  const SX = [260, 610, 960, 1310, 1660];
+  mk('line', { x1: SX[0], y1: 30, x2: SX[4], y2: 30, stroke: '#dcdad8', 'stroke-width': 2 }, tl);
+  const tlRed = mk('line', { x1: SX[0], y1: 30, x2: SX[4], y2: 30, stroke: '#e2211c', 'stroke-width': 4, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, tl);
+  const stops = SX.map(x => mk('circle', { cx: x, cy: 30, r: 13, fill: '#fff', stroke: '#c9c6c3', 'stroke-width': 2 }, tl));
+
+  /* ---------- Chapter rail ---------- */
+  const CH = [['The challenge', 0, 17], ['Why it exists', 17, 25.5], ['How it works', 25.5, 34.5], ['Support', 34.5, 43], ['The value', 43, 50.5]];
+  const rail = document.getElementById('rail');
+  rail.innerHTML = CH.map(c => `<div><u><b></b></u>${c[0]}</div>`).join('');
+  const railItems = [...rail.children];
+
+  const els = [...stage.querySelectorAll('[data-in]')].map(el => ({ el, a: +el.dataset.in, o: +el.dataset.out, rise: el.dataset.rise ? +el.dataset.rise : 26 }));
+
+  function render(t) {
+    for (const e of els) {
+      const i = e.a <= 0 ? 1 : P(t, e.a, e.a + .9, eo), x = P(t, e.o, e.o + .6);
+      const op = i * (1 - x);
+      e.el.style.opacity = op.toFixed(3);
+      e.el.style.visibility = op < .002 ? 'hidden' : 'visible';
+      e.el.style.transform = `translateY(${((1 - i) * e.rise - x * 14).toFixed(1)}px)`;
+    }
+    // diagram
+    const dOn = Math.min(P(t, 0, .8), 1 - P(t, 24.7, 25.4));
+    const dim = 1 - .7 * P(t, 8, 9.4) + .7 * P(t, 16.8, 17.8);
+    dia.style.opacity = (dOn * dim).toFixed(3);
+    dia.style.visibility = dOn < .002 ? 'hidden' : 'visible';
+    dia.style.transform = 'none';
+    tangle.forEach((p, i) => p.setAttribute('stroke-dashoffset', (1 - P(t, 1 + i * .26, 2.4 + i * .26)).toFixed(4)));
+    gTangle.setAttribute('opacity', (1 - P(t, 17, 18.2)).toFixed(3));
+    tags.forEach((g, i) => g.setAttribute('opacity', (P(t, 3 + i * .45, 3.6 + i * .45) * (1 - P(t, 17, 18))).toFixed(3)));
+    const mv = P(t, 17.6, 20);
+    locs.forEach((l, i) => { const k = P(t, 17.6 + i * .08, 20 + i * .08); l.g.setAttribute('transform', `translate(${lerp(l.a[0], l.b[0], k)} ${lerp(l.a[1], l.b[1], k)})`); l.g.setAttribute('opacity', P(t, .6 + i * .25, 1.2 + i * .25).toFixed(3)); });
+    sups.forEach((s, i) => {
+      const k = P(t, 17.7 + i * .06, 20.1 + i * .06);
+      s.g.setAttribute('transform', `translate(${lerp(s.a[0], s.b[0], k)} ${lerp(s.a[1], s.b[1], k)})`);
+      s.g.setAttribute('opacity', P(t, .4 + i * .18, 1 + i * .18).toFixed(3));
+      const sw = P(t, 19.6 + i * .1, 20.6 + i * .1);
+      s.t.setAttribute('opacity', (1 - sw).toFixed(3)); s.t2.setAttribute('opacity', sw.toFixed(3));
+    });
+    hub.setAttribute('opacity', P(t, 19.2, 20.2).toFixed(3));
+    orgLoc.forEach((p, i) => p.setAttribute('stroke-dashoffset', (1 - P(t, 20 + i * .12, 21.2 + i * .12)).toFixed(4)));
+    orgSup.forEach((p, i) => p.setAttribute('stroke-dashoffset', (1 - P(t, 20.6 + i * .1, 21.8 + i * .1)).toFixed(4)));
+    lab1.setAttribute('opacity', P(t, 20.8, 21.6).toFixed(3));
+    lab2.setAttribute('opacity', P(t, 21.2, 22).toFixed(3));
+    lab3.setAttribute('opacity', P(t, 21.8, 22.6).toFixed(3));
+    for (const f of flows) {
+      if (!f.len) f.len = f.p.getTotalLength();
+      const run = t - 22.2 - f.off;
+      if (run < 0 || t > 24.6) { f.dot.setAttribute('opacity', 0); continue; }
+      const u = (run % 2.4) / 2.4, pt = f.p.getPointAtLength(eio(u) * f.len);
+      f.dot.setAttribute('cx', pt.x.toFixed(1)); f.dot.setAttribute('cy', pt.y.toFixed(1));
+      const inHub = pt.x > HUB.x - 4 && pt.x < HUB.x + HUB.w + 4;
+      f.dot.setAttribute('opacity', inHub ? 0 : Math.min(1, u * 8, (1 - u) * 8).toFixed(3));
+    }
+    // scene 4 line
+    document.getElementById('s4red').setAttribute('stroke-dashoffset', (1 - P(t, 26.8, 30.4)).toFixed(4));
+    // scene 5 timeline
+    const pr = P(t, 36, 40.4, x => x);
+    tlRed.setAttribute('stroke-dashoffset', (1 - pr).toFixed(4));
+    stops.forEach((c, i) => { const on = pr >= i / 4 - .001; c.setAttribute('fill', on ? '#e2211c' : '#fff'); c.setAttribute('stroke', on ? '#e2211c' : '#c9c6c3'); });
+    // rail
+    CH.forEach((c, i) => {
+      railItems[i].classList.toggle('on', t >= c[1] && t < c[2]);
+      railItems[i].firstChild.firstChild.style.width = (cl((t - c[1]) / (c[2] - c[1])) * 100).toFixed(2) + '%';
+    });
+  }
+
+  /* ---------- Player ---------- */
+  const playBtn = document.getElementById('play'), big = document.getElementById('bigplay'), scrub = document.getElementById('scrub'), timeEl = document.getElementById('time');
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const CUES = [
+    [0, 8, 'Running a service business means buying from many suppliers, for many people, across many locations.'],
+    [8, 17, 'Ordering takes time, supplies run low, and spending is hard to see. Your shops should focus on service, not purchasing.'],
+    [17, 25.5, 'That’s why ISN developed EZ Garage. One connected purchasing solution, without building and managing it yourself.'],
+    [25.5, 34.5, 'It combines purchasing technology with ISN’s sourcing and distribution, and real people for customer support and program management.'],
+    [34.5, 43, 'We start by understanding how you buy today, then develop, implement and keep improving a program that fits.'],
+    [43, 50.5, 'Simplify. Connect. Control. Optimize. Less time managing purchases. More time running your business.'],
+    [50.5, 56, 'EZ Garage. Purchasing simplified. An ISN solution.'],
+  ];
+  const cuesEl = document.getElementById('cues');
+  cuesEl.innerHTML = CUES.map((c, i) => `<button class="cue" data-i="${i}"><b>${fmt(c[0])}–${fmt(c[1])}</b><span>${c[2]}</span></button>`).join('');
+  const cueBtns = [...cuesEl.children];
+
+  let t = 0, playing = false, last = 0;
+  function resize() { const s = frame.clientWidth / 1920; stage.style.transform = `scale(${s})`; }
+  const ro = new ResizeObserver(resize); ro.observe(frame);
+  function update() {
+    render(t);
+    scrub.value = t.toFixed(2);
+    timeEl.textContent = `${fmt(t)} / ${fmt(DUR)}`;
+    cueBtns.forEach((b, i) => b.classList.toggle('on', t >= CUES[i][0] && t < CUES[i][1] || (i === CUES.length - 1 && t >= DUR)));
+  }
+  const vo = document.getElementById('vo'), soundBtn = document.getElementById('sound');
+  let soundOn = true;
+  const syncAudio = () => {
+    if (!soundOn || !playing || t >= vo.duration) { vo.pause(); return; }
+    if (Math.abs(vo.currentTime - t) > .15) vo.currentTime = t;
+    if (vo.paused) vo.play().catch(() => {});
+  };
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; soundBtn.setAttribute('aria-pressed', soundOn); syncAudio(); });
+  function setPlaying(p) {
+    playing = p;
+    if (p && t >= DUR) t = 0;
+    syncAudio();
+    playBtn.textContent = p ? 'Pause' : 'Play';
+    playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play');
+    big.hidden = p || t > 0;
+    if (p) { last = performance.now(); requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    if (!playing) return;
+    t = Math.min(DUR, soundOn && !vo.paused && !vo.ended ? vo.currentTime : t + (now - last) / 1000); last = now;
+    update();
+    if (t >= DUR) { setPlaying(false); return; }
+    requestAnimationFrame(tick);
+  }
+  const seek = s => { t = Math.max(0, Math.min(DUR, s)); big.hidden = true; vo.currentTime = Math.min(t, vo.duration || t); update(); syncAudio(); };
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  big.addEventListener('click', e => { e.stopPropagation(); setPlaying(true); });
+  frame.addEventListener('click', () => setPlaying(!playing));
+  document.getElementById('restart').addEventListener('click', () => { seek(0); setPlaying(true); });
+  scrub.addEventListener('input', () => seek(+scrub.value));
+  cuesEl.addEventListener('click', e => { const b = e.target.closest('.cue'); if (b) { seek(CUES[+b.dataset.i][0] + .01); if (!playing) setPlaying(true); } });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|BUTTON/.test(e.target.tagName)) { e.preventDefault(); setPlaying(!playing); } });
+
+  // frame-accurate hook for rendering to MP4
+  window.__seek = s => { t = s; render(s); };
+  if (/[?&]render/.test(location.search)) document.documentElement.classList.add('render');
+
+  const poster = 3.6; // show the fragmented scene before play
+  render(poster); scrub.value = 0;
+  document.fonts.ready.then(() => { window.__ready = true; });
+}
+</script>
+</body>
+</html>
