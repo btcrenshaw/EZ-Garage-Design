@@ -94,7 +94,7 @@ svg text { font-family: var(--body) }
       <h1>Why EZ Garage exists</h1>
       <p>A short value proposition film: the challenges, the solution and the support behind it.</p>
     </div>
-    <div class="meta">56 seconds · reads without sound · optional voiceover below</div>
+    <div class="meta">56 seconds · with voiceover · also works on mute</div>
   </header>
 
   <section class="player" aria-label="Video player">
@@ -166,6 +166,8 @@ svg text { font-family: var(--body) }
     <div class="controls">
       <button class="cbtn" id="play" aria-label="Play">Play</button>
       <button class="cbtn line" id="restart" aria-label="Restart from the beginning">Restart</button>
+      <button class="cbtn line" id="sound" aria-pressed="true">Sound on</button>
+      <audio id="vo" src="voiceover.mp3" preload="auto"></audio>
       <input class="scrub" id="scrub" type="range" min="0" max="56" step="0.01" value="0" aria-label="Seek">
       <span class="time" id="time">0:00 / 0:56</span>
     </div>
@@ -173,8 +175,8 @@ svg text { font-family: var(--body) }
 
   <div class="below">
     <section>
-      <h2>Optional voiceover</h2>
-      <p class="note">The film is written to work silently. If narration is added, this script fits the timing at a calm pace. Select a line to jump to that moment.</p>
+      <h2>Voiceover</h2>
+      <p class="note">Narration plays with the film and can be turned off, since the film also works silently. Select a line to jump to that moment.</p>
       <div id="cues"></div>
     </section>
     <aside class="side">
@@ -183,8 +185,9 @@ svg text { font-family: var(--body) }
         <li>An illustrative motion graphic. It does not show actual platform screens or measured customer results.</li>
         <li>Messaging follows the EZ Garage website content direction (v3, 11/30/2026).</li>
         <li>The EZ Garage logo is the original file, shown unmodified.</li>
+        <li>The narration is a synthetic voice, placed so it can be replaced by a recorded voice on the same script.</li>
       </ul>
-      <p>To place it on the website, embed this page in an iframe, or use the rendered MP4 in a <code>&lt;video muted playsinline controls&gt;</code> tag.</p>
+      <p>To place it on the website, embed this page in an iframe, or use the rendered MP4 (with narration) in a <code>&lt;video playsinline controls&gt;</code> tag. A silent MP4 is in the repository for autoplaying placements.</p>
     </aside>
   </div>
 </div>
@@ -341,12 +344,12 @@ svg text { font-family: var(--body) }
   const playBtn = document.getElementById('play'), big = document.getElementById('bigplay'), scrub = document.getElementById('scrub'), timeEl = document.getElementById('time');
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const CUES = [
-    [0, 8, 'Running a service business means buying tools, equipment and supplies from many suppliers, for many people, across many locations.'],
-    [8, 17, 'Orders take time. Supplies run low. Locations buy differently, and spending is hard to see. Your shops should focus on service, not purchasing.'],
-    [17, 25.5, 'That’s why ISN developed EZ Garage: one connected purchasing solution, without you having to build and manage the infrastructure yourself.'],
-    [25.5, 34.5, 'It combines digital purchasing technology with ISN’s product sourcing and distribution, and with real people for customer support and program management.'],
-    [34.5, 43, 'We start by understanding how you purchase today, then develop, implement and keep improving a program that fits your business.'],
-    [43, 50.5, 'Simplify, connect, control and optimize. Less time managing purchases. More time running your business.'],
+    [0, 8, 'Running a service business means buying from many suppliers, for many people, across many locations.'],
+    [8, 17, 'Ordering takes time, supplies run low, and spending is hard to see. Your shops should focus on service, not purchasing.'],
+    [17, 25.5, 'That’s why ISN developed EZ Garage. One connected purchasing solution, without building and managing it yourself.'],
+    [25.5, 34.5, 'It combines purchasing technology with ISN’s sourcing and distribution, and real people for customer support and program management.'],
+    [34.5, 43, 'We start by understanding how you buy today, then develop, implement and keep improving a program that fits.'],
+    [43, 50.5, 'Simplify. Connect. Control. Optimize. Less time managing purchases. More time running your business.'],
     [50.5, 56, 'EZ Garage. Purchasing simplified. An ISN solution.'],
   ];
   const cuesEl = document.getElementById('cues');
@@ -362,9 +365,18 @@ svg text { font-family: var(--body) }
     timeEl.textContent = `${fmt(t)} / ${fmt(DUR)}`;
     cueBtns.forEach((b, i) => b.classList.toggle('on', t >= CUES[i][0] && t < CUES[i][1] || (i === CUES.length - 1 && t >= DUR)));
   }
+  const vo = document.getElementById('vo'), soundBtn = document.getElementById('sound');
+  let soundOn = true;
+  const syncAudio = () => {
+    if (!soundOn || !playing || t >= vo.duration) { vo.pause(); return; }
+    if (Math.abs(vo.currentTime - t) > .15) vo.currentTime = t;
+    if (vo.paused) vo.play().catch(() => {});
+  };
+  soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off'; soundBtn.setAttribute('aria-pressed', soundOn); syncAudio(); });
   function setPlaying(p) {
     playing = p;
     if (p && t >= DUR) t = 0;
+    syncAudio();
     playBtn.textContent = p ? 'Pause' : 'Play';
     playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play');
     big.hidden = p || t > 0;
@@ -372,12 +384,12 @@ svg text { font-family: var(--body) }
   }
   function tick(now) {
     if (!playing) return;
-    t = Math.min(DUR, t + (now - last) / 1000); last = now;
+    t = Math.min(DUR, soundOn && !vo.paused && !vo.ended ? vo.currentTime : t + (now - last) / 1000); last = now;
     update();
     if (t >= DUR) { setPlaying(false); return; }
     requestAnimationFrame(tick);
   }
-  const seek = s => { t = Math.max(0, Math.min(DUR, s)); big.hidden = true; update(); };
+  const seek = s => { t = Math.max(0, Math.min(DUR, s)); big.hidden = true; vo.currentTime = Math.min(t, vo.duration || t); update(); syncAudio(); };
   playBtn.addEventListener('click', () => setPlaying(!playing));
   big.addEventListener('click', e => { e.stopPropagation(); setPlaying(true); });
   frame.addEventListener('click', () => setPlaying(!playing));
