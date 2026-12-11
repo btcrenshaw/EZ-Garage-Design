@@ -60,12 +60,11 @@ const VENN = [
 function PlatformLink() {
   return (
     <div className="platform-link">
-      <a href="#platform" className="platform-logo" aria-label="EZ Garage, powered by ISN. Explore the Platform">
+      <a href="#platform" className="platform-logo" aria-label="EZ Garage, powered by ISN. Explore the Platform" title="Explore the Platform">
         <span className="platform-logo-frame">
           <img src={poweredBlack} alt="" width="1500" height="1500" />
         </span>
       </a>
-      <a href="#platform" className="text-link platform-cta">Explore the Platform <span aria-hidden="true">→</span></a>
     </div>
   );
 }
