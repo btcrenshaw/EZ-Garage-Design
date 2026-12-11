@@ -1,3 +1,4 @@
+import crenshawPhoto from '../assets/brandon-crenshaw.jpg';
 import ilink26 from '../assets/ilink26-portfolio-companies.jpg';
 
 // About Us page content. Copy supplied and approved by Brandon (Dec 11, 2026).
@@ -79,7 +80,9 @@ export const about = {
         'Some of the most valuable conversations we have with customers have very little to do with the products we sell. They are about how their businesses operate, where they spend their time and what makes their jobs more difficult. Those conversations continue to shape what EZ Garage is today and what we want it to become.',
       name: 'Brandon Crenshaw',
       role: 'Vice President, Strategic Accounts & Supply Chain Solutions',
-      photo: null,
+      org: 'Integrated Supply Network (ISN)',
+      photo: crenshawPhoto,
+      photoSize: [1021, 1444],
     },
   ],
 

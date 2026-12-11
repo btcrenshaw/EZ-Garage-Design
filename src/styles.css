@@ -744,3 +744,16 @@ legend { padding: 0; margin-bottom: 8px; }
   .pps li, .pps li + li { padding: 18px 0 14px; border-left: 0; border-bottom: 1px solid var(--line); }
   .pps li + li::before { display: none; }
 }
+
+/* Leadership perspective with photograph */
+.leadership-band .leadership-h { margin: 0 0 clamp(24px, 3vw, 36px); padding-top: 0; border-top: 0; font: 600 clamp(20px, 1.8vw, 24px)/1.25 var(--head); letter-spacing: -0.01em; color: var(--char); }
+.leaders { gap: clamp(40px, 5vw, 64px); }
+.leader { max-width: none; }
+.leader.has-photo { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.leader-photo { width: 100%; height: auto; aspect-ratio: 1021 / 1444; object-fit: contain; display: block; }
+.leader-text { max-width: 720px; }
+.about .name-band { border-top: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .leader.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .leader-photo { max-width: 240px; }
+}

@@ -136,30 +136,37 @@ function People() {
           </Reveal>
         </div>
       </div>
-      <Leadership />
     </section>
   );
 }
 
+// Each perspective is one row: photograph on the left, quote on the right.
+// A second leader can be added to A.leaders without layout changes.
 function Leadership() {
   return (
-    <div className="wrap leadership" aria-labelledby="lead-h">
-      <Reveal as="h2" id="lead-h" className="leadership-h">{A.leadershipTitle}</Reveal>
-      <div className={`leaders count-${A.leaders.length}`}>
-        {A.leaders.map((l) => (
-          <Reveal as="figure" key={l.id} className={`leader ${l.photo ? 'has-photo' : ''}`}>
-            {l.photo && <img src={l.photo} alt={l.name} className="leader-photo" />}
-            <div>
-              <blockquote><p>{l.quote}</p></blockquote>
-              <figcaption>
-                <strong>{l.name}</strong>
-                <span>{l.role}</span>
-              </figcaption>
-            </div>
-          </Reveal>
-        ))}
+    <section className="band band-soft leadership-band" aria-labelledby="lead-h">
+      <div className="wrap">
+        <Reveal as="h2" id="lead-h" className="leadership-h">{A.leadershipTitle}</Reveal>
+        <div className="leaders">
+          {A.leaders.map((l) => (
+            <Reveal as="figure" key={l.id} className={`leader ${l.photo ? 'has-photo' : ''}`}>
+              {l.photo && (
+                <img src={l.photo} alt={l.name} className="leader-photo"
+                  width={l.photoSize?.[0]} height={l.photoSize?.[1]} loading="lazy" />
+              )}
+              <div className="leader-text">
+                <blockquote><p>“{l.quote}”</p></blockquote>
+                <figcaption>
+                  <strong>{l.name}</strong>
+                  <span>{l.role}</span>
+                  {l.org && <span>{l.org}</span>}
+                </figcaption>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -223,6 +230,7 @@ export default function About() {
       <Infrastructure />
       <Story />
       <People />
+      <Leadership />
       <Name />
       <Portfolio />
       <Commitment />
