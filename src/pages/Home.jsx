@@ -77,14 +77,9 @@ function Provide() {
   return (
     <section className="band" aria-labelledby="provide-h">
       <div className="wrap">
-        <Reveal className="section-head provide-head">
-          <PlatformLink />
-          <p className="eyebrow">What we provide</p>
-          <h2 id="provide-h" className="h2">{p.title}</h2>
-          <p className="lead">{p.lead}</p>
-        </Reveal>
         <div className="provide-grid">
           <Reveal className="venn-wrap">
+            <PlatformLink />
             <svg viewBox="0 0 460 380" className={`venn ${sel ? 'has-sel' : ''}`} role="group" aria-label="Three connected components">
               {VENN.map((c) => (
                 <circle key={c.id} cx={c.cx} cy={c.cy} r="112" className={`venn-c ${sel === c.id ? 'is-sel' : ''}`} />
@@ -109,6 +104,12 @@ function Provide() {
               ))}
             </svg>
           </Reveal>
+          <div className="provide-side">
+          <Reveal className="provide-head">
+            <p className="eyebrow">What we provide</p>
+            <h2 id="provide-h" className="h2">{p.title}</h2>
+            <p className="lead">{p.lead}</p>
+          </Reveal>
           <div className="provide-list">
             {p.components.map((c) => (
               <button key={c.id} className={`provide-item ${sel === c.id ? 'is-sel' : ''}`}
@@ -127,6 +128,7 @@ function Provide() {
                 <p className="muted">Select a component to see what it does and how it connects to the other two.</p>
               )}
             </div>
+          </div>
           </div>
         </div>
       </div>

@@ -612,11 +612,12 @@ legend { padding: 0; margin-bottom: 8px; }
 }
 .refined .band-dark .eyebrow { color: #cfccc9; }
 
-/* What we provide: platform logo centred at the top, heading centred beneath */
-.refined .provide-head { max-width: 760px; margin-left: auto; margin-right: auto; text-align: center; }
-.refined .provide-head .eyebrow { justify-content: center; }
-.refined .provide-head .lead { margin-left: auto; margin-right: auto; }
-.refined .provide-grid { align-items: center; }
+/* What we provide: logo over the graphic (left), heading over the list (right) */
+.refined .provide-grid { align-items: start; }
+.refined .venn-wrap { display: flex; flex-direction: column; align-items: center; }
+.refined .venn-wrap .venn { width: 100%; margin: 0 auto; }
+.refined .provide-head { margin-bottom: clamp(24px, 3vw, 36px); }
+.refined .provide-head .lead { max-width: 52ch; }
 
 /* ---------------------------------------------------------------
    About Us page (scoped to .about)
@@ -772,3 +773,4 @@ legend { padding: 0; margin-bottom: 8px; }
   72% { transform: translateX(190px); opacity: 1; }
   86%, 100% { transform: translateX(190px); opacity: 0; }
 }
+.refined .venn-wrap .platform-link { margin-bottom: 8px; }
