@@ -596,7 +596,7 @@ legend { padding: 0; margin-bottom: 8px; }
 .home .connects { font-size: 15px; }
 
 /* Platform entry point: the black EZ Garage Powered by ISN logo */
-.platform-link { margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line-2); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.platform-link { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto clamp(28px, 3.5vw, 40px); }
 .platform-logo { display: block; padding: 10px; margin: -10px; border-radius: 2px; transition: background .25s; }
 /* The supplied file has wide transparent margins; the frame shows the artwork
    at a balanced size without altering the file. */
@@ -615,3 +615,9 @@ legend { padding: 0; margin-bottom: 8px; }
   .site-header.is-home .logo-poweredColor { height: 62px; margin: -5px 0; }
 }
 .home .band-dark .eyebrow { color: #cfccc9; }
+
+/* What we provide: platform logo centred at the top, heading centred beneath */
+.home .provide-head { max-width: 760px; margin-left: auto; margin-right: auto; text-align: center; }
+.home .provide-head .eyebrow { justify-content: center; }
+.home .provide-head .lead { margin-left: auto; margin-right: auto; }
+.home .provide-grid { align-items: center; }

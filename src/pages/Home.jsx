@@ -78,7 +78,8 @@ function Provide() {
   return (
     <section className="band" aria-labelledby="provide-h">
       <div className="wrap">
-        <Reveal className="section-head">
+        <Reveal className="section-head provide-head">
+          <PlatformLink />
           <p className="eyebrow">What we provide</p>
           <h2 id="provide-h" className="h2">{p.title}</h2>
           <p className="lead">{p.lead}</p>
@@ -127,7 +128,6 @@ function Provide() {
                 <p className="muted">Select a component to see what it does and how it connects to the other two.</p>
               )}
             </div>
-            <PlatformLink />
           </div>
         </div>
       </div>
