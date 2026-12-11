@@ -774,3 +774,22 @@ legend { padding: 0; margin-bottom: 8px; }
   86%, 100% { transform: translateX(190px); opacity: 0; }
 }
 .refined .venn-wrap .platform-link { margin-bottom: 8px; }
+
+/* Auto & Tire Service: photographic hero (this page only) */
+.tire-hero { position: relative; display: flex; align-items: center; min-height: clamp(420px, 34vw, 500px); padding: 44px 0; color: #fff;
+  background:
+    linear-gradient(90deg, rgba(20,18,19,.88) 0%, rgba(20,18,19,.72) 32%, rgba(20,18,19,.28) 62%, rgba(20,18,19,.06) 100%),
+    url('./assets/tire-hero.jpg') 72% 50% / cover no-repeat #231f20; }
+.tire-hero-inner { width: 100%; }
+.tire-hero .kicker { color: #f2f1f0; }
+.tire-hero .h1 { color: #fff; max-width: 17ch; }
+.tire-hero .lead { color: #f2f1f0; max-width: 50ch; margin-top: 16px; }
+.tire-hero .for-list { color: #e4e2e0; margin-top: 16px; }
+.tire-hero-cta { margin-top: 24px; }
+@media (max-width: 720px) {
+  .tire-hero { min-height: 0; padding: 48px 0 52px;
+    background:
+      linear-gradient(90deg, rgba(20,18,19,.86) 0%, rgba(20,18,19,.70) 60%, rgba(20,18,19,.45) 100%),
+      url('./assets/tire-hero-sm.jpg') 68% 50% / cover no-repeat #231f20; }
+}
+.tire-hero .kicker { margin-bottom: 12px; }

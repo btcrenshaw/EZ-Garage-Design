@@ -7,18 +7,15 @@ import ChallengeExplorer from '../components/ChallengeExplorer.jsx';
 
 function Hero() {
   return (
-    <section className="hero band hero-plain hero-split">
-      <div className="wrap hero-grid hero-grid-text">
-        <div>
-          <p className="kicker">Auto & Tire Service Solutions</p>
-          <h1 className="h1">{A.heroTitle}</h1>
-        </div>
-        <div className="hero-aside">
-          <p className="lead">{A.heroLead}</p>
-          <ul className="for-list" aria-label="Written for">
-            <li>Shop managers</li><li>Regional operators</li><li>Corporate leadership</li>
-          </ul>
-        </div>
+    <section className="tire-hero" aria-labelledby="at-h">
+      <div className="wrap tire-hero-inner">
+        <p className="kicker">Auto & Tire Service Solutions</p>
+        <h1 id="at-h" className="h1">{A.heroTitle}</h1>
+        <p className="lead">{A.heroLead}</p>
+        <ul className="for-list" aria-label="Written for">
+          <li>Shop managers</li><li>Regional operators</li><li>Corporate leadership</li>
+        </ul>
+        <a href="#contact" className="btn btn-red tire-hero-cta">Contact Us <span aria-hidden="true">→</span></a>
       </div>
     </section>
   );
