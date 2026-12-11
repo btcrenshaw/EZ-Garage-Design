@@ -5,6 +5,32 @@ import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
 import devices from '../assets/ez-garage-devices.png';
 
+// Animated scale between the two levels: every column keeps the Essential
+// foundation (charcoal) and gains layers (red) as requirements grow.
+function ComplexityScale() {
+  const cols = [1, 2, 3, 4, 5];
+  return (
+    <div className="cx-scale" aria-hidden="true">
+      <svg viewBox="0 0 220 132" className="cx-svg">
+        {cols.map((n, c) => (
+          <g key={n} transform={`translate(${14 + c * 42} 0)`}>
+            {Array.from({ length: n }, (_, k) => (
+              <rect key={k} x="0" y={92 - k * 14} width="24" height="10" rx="2"
+                className={`cx-block ${k === 0 ? 'cx-base' : 'cx-layer'}`}
+                style={{ '--d': `${(c * 0.32 + k * 0.12).toFixed(2)}s` }} />
+            ))}
+          </g>
+        ))}
+        <line x1="8" y1="112" x2="206" y2="112" className="cx-axis" />
+        <path d="M201 107 L208 112 L201 117" className="cx-head" />
+        <circle cx="12" cy="112" r="3.5" className="cx-dot" />
+      </svg>
+      <div className="cx-labels"><span>Standard</span><span>Complex</span></div>
+      <p className="cx-cap">Requirements</p>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero band hero-plain">
@@ -29,11 +55,7 @@ function Hero() {
             <h2 className="h3">EZ Garage Essential</h2>
             <p>{P.essentialSummary}</p>
           </div>
-          <div className="tier-axis" aria-hidden="true">
-            <span>Standard requirements</span>
-            <i />
-            <span>Complex requirements</span>
-          </div>
+          <ComplexityScale />
           <div className="tier">
             <p className="level-tag">Connect & Optimize</p>
             <h2 className="h3">EZ Garage Enterprise</h2>
