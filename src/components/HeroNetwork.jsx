@@ -105,7 +105,7 @@ export default function HeroNetwork() {
         <button className="state-toggle" onClick={() => { setPaused(true); setConnected((c) => !c); }}
           aria-label="Toggle illustration state">
           <span className={!connected ? 'on' : ''}>Without a single program</span>
-          <span className="sep" aria-hidden="true" />
+          <span className="sep" aria-hidden="true">/</span>
           <span className={connected ? 'on' : ''}>Through EZ Garage</span>
         </button>
         <span className="note">Conceptual illustration</span>

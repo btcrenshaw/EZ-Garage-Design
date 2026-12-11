@@ -4,16 +4,15 @@ import HeroNetwork from '../components/HeroNetwork.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
+import poweredBlack from '../assets/ez-garage-powered-by-isn-black.png';
 
 function Hero() {
   return (
-    <section className="hero band">
+    <section className="hero band home-hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="kicker">An ISN purchasing and supply chain solution</p>
           <h1 className="h1">Purchasing Simplified.</h1>
           <p className="lead">{home.intro}</p>
-          <p className="body-muted">{home.introSupport}</p>
           <div className="actions">
             <a href="#contact" className="btn btn-red">Discuss your business <span aria-hidden="true">→</span></a>
             <a href="#platform" className="btn btn-line">Explore the platform</a>
@@ -28,7 +27,7 @@ function Hero() {
 function Why() {
   const w = home.why;
   return (
-    <section className="band" aria-labelledby="why-h">
+    <section className="band band-gray" aria-labelledby="why-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">Why EZ Garage exists</p>
@@ -51,23 +50,33 @@ function Why() {
   );
 }
 
+// Each label sits at the visual centre of its circle's unshared area.
+const VENN = [
+  { id: 'platform', cx: 170, cy: 150, lx: 116, ly: 104, lines: ['Digital', 'purchasing', 'platform'] },
+  { id: 'sourcing', cx: 290, cy: 150, lx: 344, ly: 104, lines: ['Product', 'sourcing and', 'distribution'] },
+  { id: 'support', cx: 230, cy: 250, lx: 230, ly: 296, lines: ['Dedicated support', 'and account', 'management'] },
+];
+
+function PlatformLink() {
+  return (
+    <div className="platform-link">
+      <a href="#platform" className="platform-logo" aria-label="EZ Garage, powered by ISN. Explore the Platform">
+        <span className="platform-logo-frame">
+          <img src={poweredBlack} alt="" width="1500" height="1500" />
+        </span>
+      </a>
+      <a href="#platform" className="text-link platform-cta">Explore the Platform <span aria-hidden="true">→</span></a>
+    </div>
+  );
+}
+
 function Provide() {
   const p = home.provide;
   const [sel, setSel] = useState(null);
   const active = p.components.find((c) => c.id === sel);
-  // Three overlapping circles: each component on its own, all three together.
-  const circles = [
-    { id: 'platform', cx: 170, cy: 150, lx: 120, ly: 120 },
-    { id: 'sourcing', cx: 290, cy: 150, lx: 340, ly: 120 },
-    { id: 'support', cx: 230, cy: 250, lx: 230, ly: 318 },
-  ];
-  const labels = {
-    platform: ['Digital', 'purchasing', 'platform'],
-    sourcing: ['Product', 'sourcing and', 'distribution'],
-    support: ['Customer support', 'and program', 'management'],
-  };
+  const toggle = (id) => setSel(sel === id ? null : id);
   return (
-    <section className="band band-gray" aria-labelledby="provide-h">
+    <section className="band" aria-labelledby="provide-h">
       <div className="wrap">
         <Reveal className="section-head">
           <p className="eyebrow">What we provide</p>
@@ -76,35 +85,34 @@ function Provide() {
         </Reveal>
         <div className="provide-grid">
           <Reveal className="venn-wrap">
-            <svg viewBox="0 0 460 400" className={`venn ${sel ? 'has-sel' : ''}`} role="group" aria-label="Three connected components">
-              {circles.map((c) => (
-                <circle key={c.id} cx={c.cx} cy={c.cy} r="112"
-                  className={`venn-c ${sel === c.id ? 'is-sel' : ''}`} />
+            <svg viewBox="0 0 460 380" className={`venn ${sel ? 'has-sel' : ''}`} role="group" aria-label="Three connected components">
+              {VENN.map((c) => (
+                <circle key={c.id} cx={c.cx} cy={c.cy} r="112" className={`venn-c ${sel === c.id ? 'is-sel' : ''}`} />
               ))}
-              {circles.map((c) => (
-                <g key={`t${c.id}`} className={`venn-t ${sel === c.id ? 'is-sel' : ''}`}>
-                  {labels[c.id].map((line, i) => (
-                    <text key={i} x={c.lx} y={c.ly + i * 18} textAnchor="middle">{line}</text>
+              {VENN.map((c) => (
+                <text key={`t${c.id}`} className={`venn-t ${sel === c.id ? 'is-sel' : ''}`} textAnchor="middle">
+                  {c.lines.map((line, i) => (
+                    <tspan key={i} x={c.lx} y={c.ly + i * 19}>{line}</tspan>
                   ))}
-                </g>
+                </text>
               ))}
-              <g className="venn-core">
-                <text x="230" y="186" textAnchor="middle">One</text>
-                <text x="230" y="204" textAnchor="middle">solution</text>
-              </g>
-              {circles.map((c) => (
+              <text className="venn-core" textAnchor="middle">
+                <tspan x="230" y="181">One</tspan>
+                <tspan x="230" y="199">solution</tspan>
+              </text>
+              {VENN.map((c) => (
                 <circle key={`h${c.id}`} cx={c.cx} cy={c.cy} r="112" className="venn-hit"
                   tabIndex={0} role="button" aria-pressed={sel === c.id}
                   aria-label={p.components.find((x) => x.id === c.id).title}
-                  onClick={() => setSel(sel === c.id ? null : c.id)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === c.id ? null : c.id); } }} />
+                  onClick={() => toggle(c.id)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(c.id); } }} />
               ))}
             </svg>
           </Reveal>
           <div className="provide-list">
             {p.components.map((c) => (
               <button key={c.id} className={`provide-item ${sel === c.id ? 'is-sel' : ''}`}
-                aria-pressed={sel === c.id} onClick={() => setSel(sel === c.id ? null : c.id)}>
+                aria-pressed={sel === c.id} onClick={() => toggle(c.id)}>
                 <span className="pi-title">{c.title}</span>
                 <span className="pi-short">{c.short}</span>
               </button>
@@ -113,12 +121,13 @@ function Provide() {
               {active ? (
                 <>
                   <p>{active.body}</p>
-                  <p className="connects"><strong>How it connects:</strong> {active.links}</p>
+                  <p className="connects">{active.links}</p>
                 </>
               ) : (
                 <p className="muted">Select a component to see what it does and how it connects to the other two.</p>
               )}
             </div>
+            <PlatformLink />
           </div>
         </div>
       </div>
@@ -133,7 +142,7 @@ function Serve() {
   const active = s.segments.find((x) => x.id === seg);
   const ids = s.segments.map((x) => x.id);
   return (
-    <section className="band" aria-labelledby="serve-h">
+    <section className="band band-soft" aria-labelledby="serve-h">
       <div className="wrap">
         <Reveal className="section-head">
           <p className="eyebrow">Who we serve</p>
@@ -214,44 +223,16 @@ function Partner() {
   );
 }
 
-function Levels() {
-  const l = home.levels;
-  return (
-    <section className="band" aria-labelledby="levels-h">
-      <div className="wrap">
-        <Reveal className="section-head">
-          <p className="eyebrow">The platform</p>
-          <h2 id="levels-h" className="h2">{l.title}</h2>
-          <p className="lead">{l.lead}</p>
-        </Reveal>
-        <div className="levels">
-          {[l.essential, l.enterprise].map((x, i) => (
-            <Reveal key={x.name} className="level" delay={i * 120}>
-              <p className="level-tag">{x.tag}</p>
-              <h3 className="h3">{x.name}</h3>
-              <p>{x.text}</p>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="levels-foot">
-          <a href="#platform" className="text-link">Compare platform capabilities <span aria-hidden="true">→</span></a>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <Hero />
-      <Why />
-      <Provide />
       <Serve />
+      <Provide />
+      <Why />
       <Partner />
-      <Levels />
       <Closing title="Let’s talk about how your business purchases."
         text="Tell us how ordering works across your operation today. We’ll help you find the simplest way forward." />
-    </>
+    </div>
   );
 }

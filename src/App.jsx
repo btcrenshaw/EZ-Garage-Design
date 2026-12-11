@@ -62,9 +62,11 @@ function Header({ current }) {
       aria-current={current === id ? 'page' : undefined}>{label}</a>
   );
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${current === 'home' ? 'is-home' : ''}`}>
       <div className="wrap header-row">
-        <a href="#home" className="brand" aria-label="EZ Garage home" onClick={close}><Logo /></a>
+        <a href="#home" className="brand" aria-label="EZ Garage home" onClick={close}>
+          <Logo variant={current === 'home' ? 'poweredColor' : 'default'} />
+        </a>
         <button className="burger" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile((m) => !m)}>
           <span /><span />
         </button>
