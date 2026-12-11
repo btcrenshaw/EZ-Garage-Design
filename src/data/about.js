@@ -86,15 +86,6 @@ export const about = {
     },
   ],
 
-  name: {
-    title: 'Purchasing Should Be Easy.',
-    paragraphs: [
-      'Some of the most consistent feedback our account managers receive in the field is that EZ Garage delivers exactly what its name suggests: it’s easy.',
-      'That simplicity is intentional. Behind the platform are dedicated people, industry expertise and capabilities working together to reduce the complexity of purchasing and help our customers focus on running their businesses.',
-      'Whether through our Essential solution, designed for smaller and more localized businesses, or our Enterprise solution, configured to support complex purchasing and operational requirements, our purpose remains the same: to serve our partners.',
-    ],
-  },
-
   portfolio: {
     title: 'Part of Something Bigger',
     paragraphs: [

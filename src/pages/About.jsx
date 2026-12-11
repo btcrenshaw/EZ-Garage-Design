@@ -169,19 +169,6 @@ function Leadership() {
   );
 }
 
-function Name() {
-  const n = A.name;
-  return (
-    <section className="band band-gray name-band" aria-labelledby="name-h">
-      <Reveal className="wrap name-inner">
-        <h2 id="name-h" className="h2">{n.title}</h2>
-        {n.paragraphs.map((t) => <p key={t}>{t}</p>)}
-        <a href="#platform" className="text-link">Explore the Platform <span aria-hidden="true">→</span></a>
-      </Reveal>
-    </section>
-  );
-}
-
 function Portfolio() {
   const p = A.portfolio;
   return (
@@ -227,7 +214,6 @@ export default function About() {
       <Story />
       <People />
       <Leadership />
-      <Name />
       <Portfolio />
       <Commitment />
     </div>
