@@ -127,12 +127,13 @@ function Essential() {
   const active = P.essential.find((e) => e.id === sel);
   return (
     <section className="band" aria-labelledby="ess-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">EZ Garage Essential · Simplify & Control</p>
           <h2 id="ess-h" className="h2">A complete purchasing foundation.</h2>
           <p className="lead">Everything a business needs to order approved products consistently, with standard controls and clear visibility.</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="selector">
           <div className="selector-list" role="tablist" aria-orientation="vertical" aria-label="Essential capabilities">
             {P.essential.map((e) => (
@@ -150,6 +151,7 @@ function Essential() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -199,12 +201,13 @@ function Value() {
   const gap = 0.05;
   return (
     <section className="band" aria-labelledby="val-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Connected value</p>
           <h2 id="val-h" className="h2">{v.title}</h2>
           <p className="lead">{v.lead}</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="value-grid">
           <svg viewBox="0 0 360 360" className="wheel" role="group" aria-label="Simplify, Control, Connect, Optimize">
             {v.areas.map((a, i) => {
@@ -235,6 +238,7 @@ function Value() {
             </dl>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -247,12 +251,13 @@ function Matrix() {
   const cell = (v) => <span className={`mx mx-${v === '—' ? 'none' : v.toLowerCase()}`}>{v === '—' ? <span aria-label="Not included">—</span> : v}</span>;
   return (
     <section className="band band-gray" aria-labelledby="mx-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Capability comparison</p>
           <h2 id="mx-h" className="h2">Essential and Enterprise, side by side.</h2>
           <p className="lead">Every Enterprise program includes the Essential foundation. Enterprise configurations are defined by the agreed program.</p>
         </Reveal>
+        <div className="pin-body">
         <div className={`matrix ${open ? 'is-open' : ''}`}>
           <div className="matrix-bar">
             <button className="btn btn-line" aria-expanded={open} aria-controls="matrix-table" onClick={() => setOpen((o) => !o)}>
@@ -281,6 +286,7 @@ function Matrix() {
               <p className="fine">Standard: provided as part of Essential. Configurable: tailored to the agreed Enterprise program, subject to customer requirements, technical discovery and scope.</p>
             </div>
           )}
+        </div>
         </div>
       </div>
     </section>

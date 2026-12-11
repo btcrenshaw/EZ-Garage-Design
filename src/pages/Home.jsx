@@ -144,12 +144,13 @@ function Serve() {
   const ids = s.segments.map((x) => x.id);
   return (
     <section className="band band-soft" aria-labelledby="serve-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Who we serve</p>
           <h2 id="serve-h" className="h2">{s.title}</h2>
           <p className="lead">{s.lead}</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="selector">
           <div className="selector-list" role="tablist" aria-orientation="vertical" aria-label="Customer segments">
             {s.segments.map((x) => (
@@ -179,6 +180,7 @@ function Serve() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -191,12 +193,13 @@ function Partner() {
   const ids = p.steps.map((s) => s.id);
   return (
     <section className="band band-dark" aria-labelledby="partner-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">How we partner</p>
           <h2 id="partner-h" className="h2">{p.title}</h2>
           <p className="lead">{p.lead}</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="process">
           <div className="process-track" role="tablist" aria-label="Partnership process">
             <span className="process-fill" style={{ width: `${(idx / (p.steps.length - 1)) * 100}%` }} aria-hidden="true" />
@@ -219,6 +222,7 @@ function Partner() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );

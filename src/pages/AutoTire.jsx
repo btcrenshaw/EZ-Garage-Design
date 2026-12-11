@@ -90,12 +90,13 @@ function Products() {
 function Network() {
   return (
     <section className="band" aria-labelledby="nw-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Growing service networks</p>
           <h2 id="nw-h" className="h2">{A.networkTitle}</h2>
           <p className="lead">{A.networkLead}</p>
         </Reveal>
+        <div className="pin-body">
         <div className="network">
           {A.network.map((n, i) => (
             <Reveal key={n.id} className="level" delay={i * 120}>
@@ -108,6 +109,7 @@ function Network() {
         <Reveal className="levels-foot">
           <a href="#platform" className="text-link">See platform capabilities and the full comparison <span aria-hidden="true">→</span></a>
         </Reveal>
+        </div>
       </div>
     </section>
   );
