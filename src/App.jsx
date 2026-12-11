@@ -46,7 +46,7 @@ function SolutionsMenu({ current, onNavigate }) {
   );
 }
 
-// Pages refined with the Powered by ISN logo and gray header gradient.
+// Pages refined with the full-color logo and gray header gradient.
 const BRANDED = ['home', 'about'];
 
 function Header({ current }) {

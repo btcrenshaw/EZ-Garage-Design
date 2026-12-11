@@ -1,6 +1,5 @@
 import { about as A } from '../data/about.js';
 import Reveal from '../components/Reveal.jsx';
-import poweredBlack from '../assets/ez-garage-powered-by-isn-black.png';
 import robot from '../assets/isn-locus-robot.jpg';
 import screenshot from '../assets/ez-garage-platform-screenshot.webp';
 
@@ -175,9 +174,6 @@ function Name() {
   return (
     <section className="band band-gray name-band" aria-labelledby="name-h">
       <Reveal className="wrap name-inner">
-        <span className="platform-logo-frame name-mark">
-          <img src={poweredBlack} alt="EZ Garage, powered by ISN" width="1500" height="1500" />
-        </span>
         <h2 id="name-h" className="h2">{n.title}</h2>
         {n.paragraphs.map((t) => <p key={t}>{t}</p>)}
         <a href="#platform" className="text-link">Explore the Platform <span aria-hidden="true">→</span></a>

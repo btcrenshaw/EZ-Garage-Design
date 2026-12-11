@@ -8,7 +8,7 @@ import ilink26 from '../assets/ilink26-portfolio-companies.jpg';
 export const about = {
   heroTitle: 'Built on Experience. Focused on Your Business.',
   heroLead:
-    'Powered by ISN, EZ Garage builds upon decades of automotive aftermarket experience, bringing together industry expertise, technology, distribution capabilities and dedicated people to support the businesses we serve.',
+    'EZ Garage builds upon decades of automotive aftermarket experience, bringing together industry expertise, technology, distribution capabilities and dedicated people to support the businesses we serve.',
 
   experience: {
     title: 'The Experience Behind EZ Garage',
@@ -98,7 +98,7 @@ export const about = {
   portfolio: {
     title: 'Part of Something Bigger',
     paragraphs: [
-      'Through ISN, EZ Garage is part of the broader iLink26 portfolio of companies, bringing together established organizations with experience across the automotive aftermarket.',
+      'Integrated Supply Network (ISN) is part of the broader iLink26 portfolio of companies, which brings together established organizations with experience across the automotive aftermarket.',
       'The portfolio represents a broad range of industry expertise, product knowledge, distribution experience and customer relationships across automotive tools and equipment, paint, body, refinishing and related markets.',
       'This connection reinforces our long-term commitment to the automotive aftermarket and the businesses we serve.',
     ],
