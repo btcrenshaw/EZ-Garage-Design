@@ -808,3 +808,33 @@ legend { padding: 0; margin-bottom: 8px; }
   .pin > .section-head { position: static; margin-bottom: clamp(32px, 5vw, 48px); }
   .refined .venn-wrap { position: static; }
 }
+
+/* Sticky titles: every pinned title (or graphic) stays in place until the
+   bottom of its own section. The section's bottom padding moves into the
+   content column so the pinned element can travel the full section height,
+   and it always releases the same 48px above the section's lower edge. */
+.band:has(> .wrap.split, > .wrap.pin, > .wrap > .provide-grid) { padding-bottom: 0; }
+.wrap.split > :last-child, .wrap.pin > .pin-body, .provide-grid > .provide-side { margin-bottom: clamp(64px, 8vw, 112px); }
+.split-head, .pin > .section-head, .refined .venn-wrap { margin-bottom: 48px; }
+@media (max-width: 980px) {
+  .split-head, .refined .venn-wrap { margin-bottom: 32px; }
+  .pin > .section-head { margin-bottom: clamp(32px, 5vw, 48px); }
+}
+
+/* Depth: one charcoal section per page, red stays an accent */
+.band-dark { --line: rgba(255, 255, 255, .16); --line-2: rgba(255, 255, 255, .24); --muted: #c9c5c4; --red-on-dark: #f4726c; }
+.band-dark .h2, .band-dark .h3, .band-dark h3 { color: #fff; }
+.band-dark .level-tag, .band-dark .eyebrow, .refined .band-dark .eyebrow { color: var(--red-on-dark); }
+.band-dark .level p:last-child, .band-dark .stats-label { color: var(--muted); }
+.band-dark .network { border-top-color: rgba(255, 255, 255, .5); }
+.band-dark .text-link { color: #fff; border-bottom-color: var(--red-on-dark); }
+.band-dark .scope-note { color: #f2f1f0; border-left-color: var(--red-on-dark); }
+.band-dark .impact ul { border-top-color: var(--line); }
+.band-dark .impact li { color: #fff; }
+.band-dark .stack-layer { color: var(--char); --line: #d9d6d4; --muted: #5d5859; }
+.band-dark .stack-layer p { color: #4a4546; }
+.band-dark .stack-base { background: #000; border: 1px solid rgba(255, 255, 255, .2); }
+
+/* Faint red tint behind a key statement */
+.distinction { background: #fcefee; }
+.refined .statement { background: #fcefee; border-left-color: var(--red); padding: 16px 20px; }

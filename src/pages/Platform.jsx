@@ -160,7 +160,7 @@ function Essential() {
 function Enterprise() {
   const [open, setOpen] = useState(null);
   return (
-    <section className="band band-gray" aria-labelledby="ent-h">
+    <section className="band band-dark" aria-labelledby="ent-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">EZ Garage Enterprise · Connect & Optimize</p>

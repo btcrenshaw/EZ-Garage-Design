@@ -117,7 +117,7 @@ function Story() {
 function People() {
   const p = A.people;
   return (
-    <section className="band people-band" aria-labelledby="people-h">
+    <section className="band band-dark people-band" aria-labelledby="people-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">Our people</p>

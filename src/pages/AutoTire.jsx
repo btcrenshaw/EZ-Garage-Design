@@ -89,7 +89,7 @@ function Products() {
 
 function Network() {
   return (
-    <section className="band" aria-labelledby="nw-h">
+    <section className="band band-dark" aria-labelledby="nw-h">
       <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Growing service networks</p>
