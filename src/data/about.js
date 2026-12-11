@@ -1,5 +1,8 @@
+import ilink26 from '../assets/ilink26-portfolio-companies.jpg';
+
 // About Us page content. Copy supplied and approved by Brandon (Dec 11, 2026).
-// ISN figures verified against https://isnweb.com/about-us/ on Dec 11, 2026.
+// ISN corporate statistics were removed at Brandon's request (Dec 11, 2026)
+// until updated figures are confirmed. Do not add numerical claims here.
 
 export const about = {
   heroTitle: 'Built on Experience. Focused on Your Business.',
@@ -13,21 +16,30 @@ export const about = {
       'Through decades of industry experience, manufacturer partnerships and investment in distribution and technology, ISN has developed a deep understanding of the businesses that depend on its products and services.',
       'EZ Garage builds upon this foundation, extending ISN’s capabilities beyond traditional distribution to provide a more connected purchasing solution.',
     ],
-    statsLabel: 'ISN at a glance',
-    statsNote: 'Integrated Supply Network corporate figures, as published on isnweb.com.',
-    stats: [
-      { value: '1985', label: 'Year established' },
-      { value: '200,000+', label: 'Products' },
-      { value: '500+', label: 'Manufacturers' },
-      { value: '25,000+', label: 'Customers' },
-    ],
     link: { label: 'Learn More About ISN', href: 'https://isnweb.com/about-us/' },
+  },
+
+  infrastructure: {
+    title: 'The Infrastructure Behind the Solution',
+    paragraphs: [
+      'Behind EZ Garage is ISN’s established distribution network, supported by technology, automation and dedicated people working together to improve how products move through the supply chain.',
+      'From robotic-assisted picking to automated packaging and right-sized shipping cartons, ISN continues to invest in capabilities designed to improve operational efficiency, order fulfillment and transportation.',
+      'These investments support a more connected purchasing and distribution experience for the businesses we serve.',
+    ],
+    photoCaption: 'An ISN-branded Locus robot in an ISN distribution facility.',
+    steps: [
+      { id: 'pick', label: 'Pick', title: 'Robotic-assisted fulfillment', body: 'Robotics of different sizes and configurations support warehouse operations, helping teams improve picking efficiency and product movement throughout the distribution process.' },
+      { id: 'pack', label: 'Pack', title: 'Intelligent packaging', body: 'Automated packaging technology measures shipment requirements and creates right-sized cartons, helping reduce unnecessary packaging material and excess shipping volume.' },
+      { id: 'ship', label: 'Ship', title: 'Transportation efficiency', body: 'More efficient fulfillment and appropriately sized packaging support improved shipment handling, transportation utilization and logistics efficiency.' },
+    ],
   },
 
   story: {
     title: 'Built Around the Needs of Our Customers',
     lead:
       'What began as an effort to simplify purchasing has evolved into a broader solution that connects products, technology, distribution and dedicated account support.',
+    screenshotCaption:
+      'An earlier look at the EZ Garage purchasing platform, reflecting its evolution around the needs of our customers.',
     close:
       'Today, EZ Garage continues to evolve alongside the businesses we serve, recognizing that purchasing requirements, operational challenges and opportunities differ from one customer to another.',
     // Only the 2018 milestone carries a confirmed date.
@@ -87,9 +99,7 @@ export const about = {
       'The portfolio represents a broad range of industry expertise, product knowledge, distribution experience and customer relationships across automotive tools and equipment, paint, body, refinishing and related markets.',
       'This connection reinforces our long-term commitment to the automotive aftermarket and the businesses we serve.',
     ],
-    // Set to the imported official iLink26 Portfolio Companies graphic once supplied.
-    // The section shows no image until then.
-    graphic: null,
+    graphic: ilink26,
     links: [
       { label: 'Integrated Supply Network', href: 'https://isnweb.com/about-us/' },
       { label: 'National Oak Distributors', href: 'https://nationaloak.com/company/' },

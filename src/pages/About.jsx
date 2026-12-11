@@ -1,6 +1,8 @@
 import { about as A } from '../data/about.js';
 import Reveal from '../components/Reveal.jsx';
 import poweredBlack from '../assets/ez-garage-powered-by-isn-black.png';
+import robot from '../assets/isn-locus-robot.jpg';
+import screenshot from '../assets/ez-garage-platform-screenshot.webp';
 
 function Hero() {
   return (
@@ -29,24 +31,53 @@ function Experience() {
         </Reveal>
         <Reveal className="split-body prose">
           {e.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          <a href={e.link.href} target="_blank" rel="noreferrer" className="text-link">{e.link.label} <span aria-hidden="true">→</span></a>
         </Reveal>
       </div>
-      <div className="wrap">
-        <Reveal className="stats" aria-labelledby="stats-h">
-          <p id="stats-h" className="stats-label">{e.statsLabel}</p>
-          <dl className="stats-row">
-            {e.stats.map((s) => (
-              <div key={s.label}>
-                <dd>{s.value}</dd>
-                <dt>{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-          <div className="stats-foot">
-            <span>{e.statsNote}</span>
-            <a href={e.link.href} target="_blank" rel="noreferrer" className="text-link">{e.link.label} <span aria-hidden="true">→</span></a>
-          </div>
+    </section>
+  );
+}
+
+const STEP_ICONS = {
+  pick: (
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V6h22v21M5 13h22M5 20h22M11 9.5h4M17 16.5h4M11 23.5h4" /></svg>
+  ),
+  pack: (
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-5 12 5v13l-12 5-12-5zM4 10l12 5 12-5M16 15v13" /></svg>
+  ),
+  ship: (
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h16v14H3zM19 13h6l4 5v4h-10M8 25.5a2.5 2.5 0 1 0 0-.01M23 25.5a2.5 2.5 0 1 0 0-.01" /></svg>
+  ),
+};
+
+function Infrastructure() {
+  const n = A.infrastructure;
+  return (
+    <section className="band band-gray infra" aria-labelledby="infra-h">
+      <div className="wrap infra-grid">
+        <Reveal as="figure" className="infra-photo">
+          <img src={robot} alt="ISN-branded Locus robot in an ISN distribution facility" width="900" height="1384" loading="lazy" />
+          <figcaption>{n.photoCaption}</figcaption>
         </Reveal>
+        <div className="infra-copy">
+          <Reveal>
+            <p className="eyebrow">Distribution and technology</p>
+            <h2 id="infra-h" className="h2">{n.title}</h2>
+            <div className="prose">{n.paragraphs.map((t) => <p key={t}>{t}</p>)}</div>
+          </Reveal>
+        </div>
+      </div>
+      <div className="wrap">
+        <ol className="pps" aria-label="Pick, pack and ship">
+          {n.steps.map((st, i) => (
+            <Reveal as="li" key={st.id} delay={i * 120}>
+              <span className="pps-icon">{STEP_ICONS[st.id]}</span>
+              <p className="pps-label">{st.label}</p>
+              <h3 className="pps-title">{st.title}</h3>
+              <p className="pps-body">{st.body}</p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -55,13 +86,20 @@ function Experience() {
 function Story() {
   const s = A.story;
   return (
-    <section className="band band-soft" aria-labelledby="story-h">
+    <section className="band" aria-labelledby="story-h">
       <div className="wrap">
-        <Reveal className="section-head">
-          <p className="eyebrow">Our story</p>
-          <h2 id="story-h" className="h2">{s.title}</h2>
-          <p className="lead">{s.lead}</p>
-        </Reveal>
+        <div className="story-top">
+          <Reveal className="story-head">
+            <p className="eyebrow">Our story</p>
+            <h2 id="story-h" className="h2">{s.title}</h2>
+            <p className="lead">{s.lead}</p>
+            <p className="story-close">{s.close}</p>
+          </Reveal>
+          <Reveal as="figure" className="story-shot" delay={120}>
+            <img src={screenshot} alt="Earlier EZ Garage purchasing platform home page with search, Store Order and Rush Order buttons, category navigation and featured products" width="1488" height="1147" loading="lazy" />
+            <figcaption>{s.screenshotCaption}</figcaption>
+          </Reveal>
+        </div>
         <ol className="evolution">
           {s.steps.map((st, i) => (
             <Reveal as="li" key={st.title} delay={i * 110} className={st.mark ? 'has-mark' : ''}>
@@ -72,7 +110,6 @@ function Story() {
             </Reveal>
           ))}
         </ol>
-        <Reveal as="p" className="story-close">{s.close}</Reveal>
       </div>
     </section>
   );
@@ -81,7 +118,7 @@ function Story() {
 function People() {
   const p = A.people;
   return (
-    <section className="band" aria-labelledby="people-h">
+    <section className="band people-band" aria-labelledby="people-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">Our people</p>
@@ -183,6 +220,7 @@ export default function About() {
     <div className="about refined">
       <Hero />
       <Experience />
+      <Infrastructure />
       <Story />
       <People />
       <Name />

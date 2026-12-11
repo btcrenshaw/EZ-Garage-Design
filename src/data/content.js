@@ -125,6 +125,12 @@ export const home = {
 // PLATFORM
 // ---------------------------------------------------------------------------
 export const platform = {
+  introTitle: 'One Platform. Built Around Your Business.',
+  introParagraphs: [
+    'EZ Garage connects your business with the products, purchasing tools and support you need through a centralized platform designed around how your business operates.',
+    'From simplified purchasing through Essential to configured purchasing environments through Enterprise, EZ Garage provides a solution aligned with your business needs.',
+  ],
+  devicesCaption: 'EZ Garage on desktop, tablet and mobile. Screens shown are from an earlier version and may differ from the current interface.',
   heroTitle: 'One purchasing platform. Two levels of service.',
   heroLead:
     'EZ Garage Essential provides a complete digital purchasing solution. EZ Garage Enterprise builds on that foundation with configurable workflows, system connectivity and strategic program support.',

@@ -3,13 +3,25 @@ import { platform as P } from '../data/content.js';
 import Reveal from '../components/Reveal.jsx';
 import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
+import devices from '../assets/ez-garage-devices.png';
 
 function Hero() {
   return (
     <section className="hero band hero-plain">
-      <div className="wrap">
-        <p className="kicker">Platform</p>
-        <h1 className="h1 h1-wide">{P.heroTitle}</h1>
+      <div className="wrap platform-intro">
+        <div>
+          <p className="kicker">Platform</p>
+          <h1 className="h1">{P.introTitle}</h1>
+          <p className="lead">{P.introParagraphs[0]}</p>
+          <p className="body-muted">{P.introParagraphs[1]}</p>
+        </div>
+        <figure className="devices">
+          <img src={devices} alt="The EZ Garage purchasing site shown on a desktop monitor, a tablet and a mobile phone" width="1066" height="450" />
+          <figcaption>{P.devicesCaption}</figcaption>
+        </figure>
+      </div>
+      <div className="wrap platform-levels">
+        <h2 className="h2">{P.heroTitle}</h2>
         <p className="lead lead-wide">{P.heroLead}</p>
         <div className="tiers">
           <div className="tier">
