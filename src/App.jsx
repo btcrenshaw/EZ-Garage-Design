@@ -46,6 +46,9 @@ function SolutionsMenu({ current, onNavigate }) {
   );
 }
 
+// Pages refined with the Powered by ISN logo and gray header gradient.
+const BRANDED = ['home', 'about'];
+
 function Header({ current }) {
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -62,10 +65,10 @@ function Header({ current }) {
       aria-current={current === id ? 'page' : undefined}>{label}</a>
   );
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${current === 'home' ? 'is-home' : ''}`}>
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${BRANDED.includes(current) ? 'is-brand' : ''}`}>
       <div className="wrap header-row">
         <a href="#home" className="brand" aria-label="EZ Garage home" onClick={close}>
-          <Logo variant={current === 'home' ? 'poweredColor' : 'default'} />
+          <Logo variant={BRANDED.includes(current) ? 'poweredColor' : 'default'} />
         </a>
         <button className="burger" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile((m) => !m)}>
           <span /><span />
@@ -74,6 +77,7 @@ function Header({ current }) {
           {link('home', 'Home')}
           {link('platform', 'Platform')}
           <SolutionsMenu current={current} onNavigate={close} />
+          {link('about', 'About Us')}
           <a href="#contact" className="nav-cta" onClick={close}>Contact Us</a>
         </nav>
       </div>
@@ -93,6 +97,7 @@ function Footer() {
           <p className="footer-h">Explore</p>
           <a href="#home">Home</a>
           <a href="#platform">Platform</a>
+          <a href="#about">About Us</a>
           <a href="#contact">Contact Us</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </nav>
