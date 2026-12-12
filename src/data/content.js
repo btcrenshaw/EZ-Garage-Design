@@ -21,48 +21,46 @@ export const solutions = [
 // ---------------------------------------------------------------------------
 export const home = {
   intro:
-    'EZ Garage is a purchasing and supply chain solution developed by ISN to simplify how businesses source, order and manage tools, equipment and supplies.',
-  introSupport:
-    'We combine a digital purchasing platform with ISN’s product sourcing, distribution and customer support, so your team spends less time managing purchases and more time running your operations.',
+    'More than a purchasing platform, EZ Garage connects your business with the products, technology, distribution capabilities and dedicated account support needed to simplify purchasing and support daily operations.',
 
   why: {
     title: 'Purchasing takes more of your day than it should.',
     lead:
-      'As a business grows, purchasing tends to grow around it. Each location develops its own way of ordering, its own preferred suppliers and its own idea of the right product. None of it is difficult on its own. Together, it takes time and attention away from the work that matters.',
+      'As a business grows, each location develops its own way of ordering, its own suppliers and its own idea of the right product. None of it is difficult on its own. Together, it takes time and attention away from the work that matters.',
     points: [
       { k: 'Different ordering processes', v: 'Each location orders in its own way, on its own schedule, through its own accounts.' },
       { k: 'Too many suppliers', v: 'Separate catalogs, shipments, invoices and contacts for every source of product.' },
-      { k: 'No common product standard', v: 'Locations buy different products for the same job, making quality and consistency harder to manage.' },
-      { k: 'Little visibility', v: 'It is hard to see what was ordered, by whom and what was spent across the business.' },
+      { k: 'No common product standard', v: 'Locations buy different products for the same job, which makes quality and consistency harder to manage.' },
+      { k: 'Little visibility', v: 'It is hard to see what was ordered, by whom and what was spent.' },
     ],
     close:
-      'EZ Garage brings those activities together, without requiring you to build and manage the purchasing infrastructure yourself.',
+      'EZ Garage brings these activities together, without requiring you to build and manage the purchasing infrastructure yourself.',
   },
 
   provide: {
     title: 'Technology and the people behind it, working as one solution.',
     lead:
-      'EZ Garage is not just an ordering website. It is a purchasing program: a branded purchasing environment with a curated assortment, order processing and visibility, supported by ISN’s sourcing, distribution and customer service.',
+      'A branded purchasing environment with a curated assortment, backed by ISN’s product sourcing, distribution and dedicated support.',
     components: [
       {
         id: 'platform',
         title: 'Digital purchasing platform',
         short: 'Where your team orders.',
         body: 'A branded purchasing environment with your approved products, consistent ordering across locations, purchasing controls and visibility into orders and spend.',
-        links: 'Gives ISN a clear view of what your locations need, and gives your team one place to order it.',
+        links: 'Gives your team one place to order, and gives ISN a clear view of what your locations need.',
       },
       {
         id: 'sourcing',
         title: 'Product sourcing and distribution',
         short: 'How products reach you.',
-        body: 'ISN sources the tools, equipment and supplies in your catalog and distributes them to your locations, so orders move from request to delivery.',
-        links: 'Keeps the catalog stocked with the right products and turns every order on the platform into a delivery.',
+        body: 'ISN sources the tools, equipment and supplies in your catalog and distributes them to your locations.',
+        links: 'Keeps the catalog stocked with the right products and turns every order into a delivery.',
       },
       {
         id: 'support',
-        title: 'Customer support and program management',
+        title: 'Dedicated support and account management',
         short: 'Who keeps it running.',
-        body: 'Dedicated customer service helps your users with purchasing and order questions, while program management keeps the solution aligned with how your business works.',
+        body: 'Dedicated support helps your users with purchasing and order questions, while account management keeps the program aligned with how your business works.',
         links: 'Connects what happens on the platform with what your business needs next, and improves the program over time.',
       },
     ],
@@ -121,19 +119,18 @@ export const home = {
       { id: 'improve', label: 'Improve', body: 'We continue to review the program with you and improve it over time, as appropriate to its scope.' },
     ],
   },
-
-  levels: {
-    title: 'One platform. Two levels of service.',
-    lead: 'Choose the level that matches the complexity of your purchasing requirements.',
-    essential: { name: 'EZ Garage Essential', tag: 'Simplify & Control', text: 'Simplifies and standardizes purchasing with approved products, consistent ordering and standard purchasing controls.' },
-    enterprise: { name: 'EZ Garage Enterprise', tag: 'Connect & Optimize', text: 'Connects purchasing to broader operational and financial goals through configurable workflows, system connectivity and strategic program support.' },
-  },
 };
 
 // ---------------------------------------------------------------------------
 // PLATFORM
 // ---------------------------------------------------------------------------
 export const platform = {
+  introTitle: 'One Platform. Built Around Your Business.',
+  introParagraphs: [
+    'EZ Garage connects your business with the products, purchasing tools and support you need through a centralized platform designed around how your business operates.',
+    'From simplified purchasing through Essential to configured purchasing environments through Enterprise, EZ Garage provides a solution aligned with your business needs.',
+  ],
+  devicesCaption: 'EZ Garage on desktop, tablet and mobile. Screens shown are from an earlier version and may differ from the current interface.',
   heroTitle: 'One purchasing platform. Two levels of service.',
   heroLead:
     'EZ Garage Essential provides a complete digital purchasing solution. EZ Garage Enterprise builds on that foundation with configurable workflows, system connectivity and strategic program support.',

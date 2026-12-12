@@ -3,13 +3,51 @@ import { platform as P } from '../data/content.js';
 import Reveal from '../components/Reveal.jsx';
 import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
+import devices from '../assets/ez-garage-devices.png';
+
+// Animated scale between the two levels: every column keeps the Essential
+// foundation (charcoal) and gains layers (red) as requirements grow.
+function ComplexityScale() {
+  const cols = [1, 2, 3, 4, 5];
+  return (
+    <div className="cx-scale" aria-hidden="true">
+      <svg viewBox="0 0 220 132" className="cx-svg">
+        {cols.map((n, c) => (
+          <g key={n} transform={`translate(${14 + c * 42} 0)`}>
+            {Array.from({ length: n }, (_, k) => (
+              <rect key={k} x="0" y={92 - k * 14} width="24" height="10" rx="2"
+                className={`cx-block ${k === 0 ? 'cx-base' : 'cx-layer'}`}
+                style={{ '--d': `${(c * 0.32 + k * 0.12).toFixed(2)}s` }} />
+            ))}
+          </g>
+        ))}
+        <line x1="8" y1="112" x2="206" y2="112" className="cx-axis" />
+        <path d="M201 107 L208 112 L201 117" className="cx-head" />
+        <circle cx="12" cy="112" r="3.5" className="cx-dot" />
+      </svg>
+      <div className="cx-labels"><span>Standard</span><span>Complex</span></div>
+      <p className="cx-cap">Requirements</p>
+    </div>
+  );
+}
 
 function Hero() {
   return (
     <section className="hero band hero-plain">
-      <div className="wrap">
-        <p className="kicker">Platform</p>
-        <h1 className="h1 h1-wide">{P.heroTitle}</h1>
+      <div className="wrap platform-intro">
+        <div>
+          <p className="kicker">Platform</p>
+          <h1 className="h1">{P.introTitle}</h1>
+          <p className="lead">{P.introParagraphs[0]}</p>
+          <p className="body-muted">{P.introParagraphs[1]}</p>
+        </div>
+        <figure className="devices">
+          <img src={devices} alt="The EZ Garage purchasing site shown on a desktop monitor, a tablet and a mobile phone" width="1066" height="450" />
+          <figcaption>{P.devicesCaption}</figcaption>
+        </figure>
+      </div>
+      <div className="wrap platform-levels">
+        <h2 className="h2">{P.heroTitle}</h2>
         <p className="lead lead-wide">{P.heroLead}</p>
         <div className="tiers">
           <div className="tier">
@@ -17,11 +55,7 @@ function Hero() {
             <h2 className="h3">EZ Garage Essential</h2>
             <p>{P.essentialSummary}</p>
           </div>
-          <div className="tier-axis" aria-hidden="true">
-            <span>Standard requirements</span>
-            <i />
-            <span>Complex requirements</span>
-          </div>
+          <ComplexityScale />
           <div className="tier">
             <p className="level-tag">Connect & Optimize</p>
             <h2 className="h3">EZ Garage Enterprise</h2>
@@ -93,12 +127,13 @@ function Essential() {
   const active = P.essential.find((e) => e.id === sel);
   return (
     <section className="band" aria-labelledby="ess-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">EZ Garage Essential · Simplify & Control</p>
           <h2 id="ess-h" className="h2">A complete purchasing foundation.</h2>
           <p className="lead">Everything a business needs to order approved products consistently, with standard controls and clear visibility.</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="selector">
           <div className="selector-list" role="tablist" aria-orientation="vertical" aria-label="Essential capabilities">
             {P.essential.map((e) => (
@@ -116,6 +151,7 @@ function Essential() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -124,7 +160,7 @@ function Essential() {
 function Enterprise() {
   const [open, setOpen] = useState(null);
   return (
-    <section className="band band-gray" aria-labelledby="ent-h">
+    <section className="band band-dark" aria-labelledby="ent-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">EZ Garage Enterprise · Connect & Optimize</p>
@@ -165,12 +201,13 @@ function Value() {
   const gap = 0.05;
   return (
     <section className="band" aria-labelledby="val-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Connected value</p>
           <h2 id="val-h" className="h2">{v.title}</h2>
           <p className="lead">{v.lead}</p>
         </Reveal>
+        <div className="pin-body">
         <Reveal className="value-grid">
           <svg viewBox="0 0 360 360" className="wheel" role="group" aria-label="Simplify, Control, Connect, Optimize">
             {v.areas.map((a, i) => {
@@ -201,6 +238,7 @@ function Value() {
             </dl>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -213,12 +251,13 @@ function Matrix() {
   const cell = (v) => <span className={`mx mx-${v === '—' ? 'none' : v.toLowerCase()}`}>{v === '—' ? <span aria-label="Not included">—</span> : v}</span>;
   return (
     <section className="band band-gray" aria-labelledby="mx-h">
-      <div className="wrap">
+      <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Capability comparison</p>
           <h2 id="mx-h" className="h2">Essential and Enterprise, side by side.</h2>
           <p className="lead">Every Enterprise program includes the Essential foundation. Enterprise configurations are defined by the agreed program.</p>
         </Reveal>
+        <div className="pin-body">
         <div className={`matrix ${open ? 'is-open' : ''}`}>
           <div className="matrix-bar">
             <button className="btn btn-line" aria-expanded={open} aria-controls="matrix-table" onClick={() => setOpen((o) => !o)}>
@@ -247,6 +286,7 @@ function Matrix() {
               <p className="fine">Standard: provided as part of Essential. Configurable: tailored to the agreed Enterprise program, subject to customer requirements, technical discovery and scope.</p>
             </div>
           )}
+        </div>
         </div>
       </div>
     </section>

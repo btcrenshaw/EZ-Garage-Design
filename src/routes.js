@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx';
 import Platform from './pages/Platform.jsx';
 import AutoTire from './pages/AutoTire.jsx';
 import Contact from './pages/Contact.jsx';
+import About from './pages/About.jsx';
 
 // Hash-based routes (#platform, #auto-tire-service ...) so the prototype runs
 // on any static host without server configuration.
@@ -11,6 +12,7 @@ export const routes = {
   home: { component: Home, title: 'EZ Garage | Purchasing Simplified' },
   platform: { component: Platform, title: 'EZ Garage | Platform' },
   'auto-tire-service': { component: AutoTire, title: 'EZ Garage | Auto & Tire Service Solutions' },
+  about: { component: About, title: 'EZ Garage | About Us' },
   contact: { component: Contact, title: 'EZ Garage | Contact Us' },
 };
 
