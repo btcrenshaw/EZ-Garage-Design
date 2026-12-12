@@ -79,7 +79,7 @@ export const about = {
       quote:
         'Some of the most valuable conversations we have with customers have very little to do with the products we sell. They are about how their businesses operate, where they spend their time and what makes their jobs more difficult. Those conversations continue to shape what EZ Garage is today and what we want it to become.',
       name: 'Brandon Crenshaw',
-      role: 'Vice President, Strategic Accounts & Supply Chain Solutions',
+      role: 'Vice President, Strategic Accounts and Solutions',
       org: 'Integrated Supply Network (ISN)',
       photo: crenshawPhoto,
       photoSize: [1021, 1444],
