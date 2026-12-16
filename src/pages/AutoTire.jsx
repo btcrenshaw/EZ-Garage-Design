@@ -56,7 +56,7 @@ function Products() {
   const toggle = (id) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const all = open.size === A.products.length;
   return (
-    <section className="band band-gray" aria-labelledby="pr-h">
+    <section className="band" aria-labelledby="pr-h">
       <div className="wrap split">
         <Reveal className="split-head">
           <p className="eyebrow">Around the wheel</p>
@@ -120,9 +120,9 @@ export default function AutoTire() {
     <>
       <Hero />
       <Challenges />
-      <Experience />
       <Products />
       <Network />
+      <Experience />
       <Closing title="Let’s make purchasing easier for your shops."
         text="Tell us about your locations, the products you buy and how ordering works today." />
     </>
