@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { home } from '../data/content.js';
 import HeroNetwork from '../components/HeroNetwork.jsx';
 import Reveal from '../components/Reveal.jsx';
+import SupplierCarousel from '../components/SupplierCarousel.jsx';
 import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
 import poweredBlack from '../assets/ez-garage-powered-by-isn-black.png';
@@ -215,6 +216,7 @@ export default function Home() {
       <Hero />
       <Serve />
       <Provide />
+      <SupplierCarousel />
       <Why />
       <Partner />
       <Closing title="Let’s talk about how your business purchases."
