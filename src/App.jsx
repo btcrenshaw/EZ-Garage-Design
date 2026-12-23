@@ -47,7 +47,7 @@ function SolutionsMenu({ current, onNavigate }) {
 }
 
 // Pages refined with the full-color logo and gray header gradient.
-const BRANDED = ['home', 'about', 'auto-tire-service'];
+const BRANDED = ['home', 'about', 'auto-tire-service', 'heavy-duty-fleet'];
 
 function Header({ current }) {
   const [mobile, setMobile] = useState(false);

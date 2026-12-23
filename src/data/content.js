@@ -12,6 +12,7 @@ export const CONTACT_EMAIL = 'ASCS@isnweb.com';
 // ---------------------------------------------------------------------------
 export const solutions = [
   { id: 'auto-tire-service', label: 'Auto & Tire Service Solutions', status: 'live', blurb: 'Tools, shop supplies and consumables for service locations.' },
+  { id: 'heavy-duty-fleet', label: 'Heavy-Duty & Fleet Solutions', status: 'live', blurb: 'Tools, equipment and kitting for fleet maintenance operations.' },
   { id: 'oe-solutions', label: 'OE Solutions', status: 'planned', blurb: 'Program-specific tools and equipment for OE service networks.' },
   { id: 'dealership-solutions', label: 'Dealership Solutions', status: 'planned', blurb: 'Purchasing support for dealer service and reconditioning.' },
 ];
@@ -250,3 +251,4 @@ export const platform = {
 
 // Industry solution page content lives in src/data/solutions/<solution-id>.js
 export { default as autoTire } from './solutions/auto-tire-service.js';
+export { default as heavyDuty } from './solutions/heavy-duty-fleet.js';
