@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Home from './pages/Home.jsx';
 import Platform from './pages/Platform.jsx';
 import AutoTire from './pages/AutoTire.jsx';
+import HeavyDuty from './pages/HeavyDuty.jsx';
 import Contact from './pages/Contact.jsx';
 import About from './pages/About.jsx';
 
@@ -12,6 +13,7 @@ export const routes = {
   home: { component: Home, title: 'EZ Garage | Purchasing Simplified' },
   platform: { component: Platform, title: 'EZ Garage | Platform' },
   'auto-tire-service': { component: AutoTire, title: 'EZ Garage | Auto & Tire Service Solutions' },
+  'heavy-duty-fleet': { component: HeavyDuty, title: 'EZ Garage | Heavy-Duty & Fleet Solutions' },
   about: { component: About, title: 'EZ Garage | About Us' },
   contact: { component: Contact, title: 'EZ Garage | Contact Us' },
 };

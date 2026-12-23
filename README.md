@@ -10,6 +10,7 @@ Built with React and Vite. Copy and data come from the *EZ Garage Website Info U
 | `#home` | Home: why EZ Garage exists, what we provide, who we serve, how we partner, platform introduction |
 | `#platform` | Platform: Essential and Enterprise, fit guide, capabilities, connected value, full comparison matrix |
 | `#auto-tire-service` | Auto & Tire Service Solutions: challenge explorer and configurator, shop ordering simulation, product categories |
+| `#heavy-duty-fleet` | Heavy-Duty & Fleet Solutions: industry challenges, customer segments, interactive service bay, customized kitting |
 | `#contact` | Contact Us (prototype form; nothing is sent) and ASCS@isnweb.com |
 
 OE Solutions and Dealership Solutions appear in the Solutions menu as "Coming soon".
