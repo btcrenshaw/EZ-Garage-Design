@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { home } from '../data/content.js';
 import HeroNetwork from '../components/HeroNetwork.jsx';
 import Reveal from '../components/Reveal.jsx';
+import SupplierCarousel from '../components/SupplierCarousel.jsx';
 import Closing from '../components/Closing.jsx';
 import { arrowNav } from '../components/Tabs.js';
 import poweredBlack from '../assets/ez-garage-powered-by-isn-black.png';
@@ -52,22 +53,10 @@ function Why() {
 
 // Each label sits at the visual centre of its circle's unshared area.
 const VENN = [
-  { id: 'platform', cx: 170, cy: 150, lx: 116, ly: 104, lines: ['Digital', 'purchasing', 'platform'] },
-  { id: 'sourcing', cx: 290, cy: 150, lx: 344, ly: 104, lines: ['Product', 'sourcing and', 'distribution'] },
-  { id: 'support', cx: 230, cy: 250, lx: 230, ly: 296, lines: ['Dedicated support', 'and account', 'management'] },
+  { id: 'platform', cx: 170, cy: 150, lx: 110, ly: 100, lines: ['Digital', 'purchasing', 'platform'] },
+  { id: 'sourcing', cx: 290, cy: 150, lx: 350, ly: 100, lines: ['Product', 'sourcing and', 'distribution'] },
+  { id: 'support', cx: 230, cy: 250, lx: 230, ly: 300, lines: ['Dedicated support', 'and account', 'management'] },
 ];
-
-function PlatformLink() {
-  return (
-    <div className="platform-link">
-      <a href="#platform" className="platform-logo" aria-label="Explore the EZ Garage Platform" title="Explore the Platform">
-        <span className="platform-logo-frame">
-          <img src={poweredBlack} alt="" width="1500" height="1500" />
-        </span>
-      </a>
-    </div>
-  );
-}
 
 function Provide() {
   const p = home.provide;
@@ -79,7 +68,6 @@ function Provide() {
       <div className="wrap">
         <div className="provide-grid">
           <Reveal className="venn-wrap">
-            <PlatformLink />
             <svg viewBox="0 0 460 380" className={`venn ${sel ? 'has-sel' : ''}`} role="group" aria-label="Three connected components">
               {VENN.map((c) => (
                 <circle key={c.id} cx={c.cx} cy={c.cy} r="112" className={`venn-c ${sel === c.id ? 'is-sel' : ''}`} />
@@ -91,10 +79,6 @@ function Provide() {
                   ))}
                 </text>
               ))}
-              <text className="venn-core" textAnchor="middle">
-                <tspan x="230" y="181">One</tspan>
-                <tspan x="230" y="199">solution</tspan>
-              </text>
               {VENN.map((c) => (
                 <circle key={`h${c.id}`} cx={c.cx} cy={c.cy} r="112" className="venn-hit"
                   tabIndex={0} role="button" aria-pressed={sel === c.id}
@@ -102,6 +86,15 @@ function Provide() {
                   onClick={() => toggle(c.id)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(c.id); } }} />
               ))}
+              {/* EZ Garage logo at the centre, linking to the Platform page. The
+                  nested viewBox only crops the file's transparent margins. */}
+              <a href="#platform" className="venn-hub" aria-label="Explore the EZ Garage Platform">
+                <title>Explore the Platform</title>
+                <circle cx="230" cy="184" r="76" className="venn-hub-c" />
+                <svg x="164" y="157" width="132" height="54" viewBox="9 449 1481 602">
+                  <image href={poweredBlack} width="1500" height="1500" />
+                </svg>
+              </a>
             </svg>
           </Reveal>
           <div className="provide-side">
@@ -139,7 +132,6 @@ function Provide() {
 function Serve() {
   const s = home.serve;
   const [seg, setSeg] = useState(s.segments[0].id);
-  const [model, setModel] = useState('own');
   const active = s.segments.find((x) => x.id === seg);
   const ids = s.segments.map((x) => x.id);
   return (
@@ -168,16 +160,6 @@ function Serve() {
             {active.link && (
               <a href={`#${active.link}`} className="text-link">See the Auto & Tire Service solution <span aria-hidden="true">→</span></a>
             )}
-            <div className="models">
-              <p className="models-q">How does your business purchase?</p>
-              <div className="seg-toggle" role="radiogroup" aria-label="Business model">
-                {s.models.map((m) => (
-                  <button key={m.id} role="radio" aria-checked={model === m.id}
-                    className={model === m.id ? 'on' : ''} onClick={() => setModel(m.id)}>{m.label}</button>
-                ))}
-              </div>
-              <p className="models-a">{s.models.find((m) => m.id === model).text}</p>
-            </div>
           </div>
         </Reveal>
         </div>
@@ -234,6 +216,7 @@ export default function Home() {
       <Hero />
       <Serve />
       <Provide />
+      <SupplierCarousel />
       <Why />
       <Partner />
       <Closing title="Let’s talk about how your business purchases."

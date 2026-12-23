@@ -187,70 +187,13 @@ function Enterprise() {
   );
 }
 
-// Four arcs around a center: Simplify, Control, Connect, Optimize.
-function arc(cx, cy, r1, r2, a0, a1) {
-  const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  const [x1, y1] = p(r2, a0), [x2, y2] = p(r2, a1), [x3, y3] = p(r1, a1), [x4, y4] = p(r1, a0);
-  return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;
-}
-
-function Value() {
-  const v = P.value;
-  const [sel, setSel] = useState(v.areas[0].id);
-  const active = v.areas.find((a) => a.id === sel);
-  const gap = 0.05;
-  return (
-    <section className="band" aria-labelledby="val-h">
-      <div className="wrap pin">
-        <Reveal className="section-head">
-          <p className="eyebrow">Connected value</p>
-          <h2 id="val-h" className="h2">{v.title}</h2>
-          <p className="lead">{v.lead}</p>
-        </Reveal>
-        <div className="pin-body">
-        <Reveal className="value-grid">
-          <svg viewBox="0 0 360 360" className="wheel" role="group" aria-label="Simplify, Control, Connect, Optimize">
-            {v.areas.map((a, i) => {
-              const a0 = -Math.PI / 2 + (i * Math.PI) / 2 + gap;
-              const a1 = -Math.PI / 2 + ((i + 1) * Math.PI) / 2 - gap;
-              const mid = (a0 + a1) / 2;
-              return (
-                <g key={a.id} className={`wheel-seg ${sel === a.id ? 'is-sel' : ''}`} tabIndex={0} role="button"
-                  aria-pressed={sel === a.id} aria-label={a.label}
-                  onClick={() => setSel(a.id)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(a.id); } }}>
-                  <path d={arc(180, 180, 92, 170, a0, a1)} />
-                  <text x={180 + 131 * Math.cos(mid)} y={180 + 131 * Math.sin(mid) + 5} textAnchor="middle">{a.label}</text>
-                </g>
-              );
-            })}
-            <circle cx="180" cy="180" r="78" className="wheel-core" />
-            <text x="180" y="174" textAnchor="middle" className="wheel-core-t">Platform</text>
-            <text x="180" y="196" textAnchor="middle" className="wheel-core-t">+ ISN</text>
-          </svg>
-          <div className="value-panel" aria-live="polite" key={sel}>
-            <h3 className="h3">{active.label}</h3>
-            <p className="value-line">{active.line}</p>
-            <dl className="value-dl">
-              <div><dt>The platform</dt><dd>{active.platform}</dd></div>
-              <div><dt>ISN</dt><dd>{active.isn}</dd></div>
-              <div><dt>For your business</dt><dd>{active.result}</dd></div>
-            </dl>
-          </div>
-        </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Matrix() {
   const [open, setOpen] = useState(false);
   const [diff, setDiff] = useState(false);
   const rows = useMemo(() => (diff ? P.matrix.filter((r) => r[1] !== r[2]) : P.matrix), [diff]);
   const cell = (v) => <span className={`mx mx-${v === '—' ? 'none' : v.toLowerCase()}`}>{v === '—' ? <span aria-label="Not included">—</span> : v}</span>;
   return (
-    <section className="band band-gray" aria-labelledby="mx-h">
+    <section className="band" aria-labelledby="mx-h">
       <div className="wrap pin">
         <Reveal className="section-head">
           <p className="eyebrow">Capability comparison</p>
@@ -300,7 +243,6 @@ export default function Platform() {
       <Fit />
       <Essential />
       <Enterprise />
-      <Value />
       <Matrix />
       <Closing title="Find the right level for your requirements."
         text="We’ll walk through how your business purchases today and which capabilities your program needs." />

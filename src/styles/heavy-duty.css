@@ -1,0 +1,135 @@
+/* ---------------------------------------------------------------
+   Heavy-Duty & Fleet Solutions (this page only). Builds on the shared
+   styles in ../styles.css and the photo hero from Auto & Tire.
+---------------------------------------------------------------- */
+
+/* Hero */
+.hd-hero { min-height: clamp(480px, 40vw, 600px);
+  background:
+    linear-gradient(90deg, rgba(20,18,19,.92) 0%, rgba(20,18,19,.84) 38%, rgba(20,18,19,.3) 62%, rgba(20,18,19,0) 82%),
+    url('../assets/heavy-duty/fleet-hero.jpg') 50% 62% / cover no-repeat #231f20; }
+.hd-sub { margin: 16px 0 0; font: 600 clamp(19px, 1.6vw, 22px)/1.35 var(--head); letter-spacing: -.01em; max-width: 46ch; text-wrap: balance; }
+.hd-hero .actions { margin-top: 28px; }
+.hd-btn-light { border-color: rgba(255,255,255,.75); color: #fff; }
+.hd-btn-light:hover { background: #fff; color: var(--char); }
+
+/* Challenges */
+.hd-intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.hd-intro img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 35% 50%; }
+.hd-hint { margin: clamp(40px, 5vw, 64px) 0 18px; color: var(--muted); }
+.hd-challenges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.hd-ch { display: flex; flex-direction: column; text-align: left; background: #fff; border: 0; padding: 24px; position: relative; transition: background .2s; }
+.hd-ch::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.hd-ch:hover { background: var(--gray); }
+.hd-ch[aria-pressed='true'] { background: #fcefee; }
+.hd-ch[aria-pressed='true']::after { transform: scaleX(1); }
+.hd-ch:focus-visible { outline-offset: -3px; z-index: 1; }
+.hd-ch-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.hd-icon { width: 32px; height: 32px; fill: none; stroke: var(--char); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke .2s; }
+.hd-ch[aria-pressed='true'] .hd-icon { stroke: var(--red-dark); }
+.hd-box { width: 20px; height: 20px; border: 1.5px solid var(--line-2); background: #fff; position: relative; transition: background .2s, border-color .2s; }
+.hd-ch:hover .hd-box { border-color: var(--char); }
+.hd-ch[aria-pressed='true'] .hd-box { background: var(--char); border-color: var(--char); }
+.hd-ch[aria-pressed='true'] .hd-box::after { content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.hd-ch-name { font: 600 18px/1.3 var(--head); letter-spacing: -.01em; }
+.hd-ch-how { margin-top: 6px; color: var(--muted); line-height: 1.5; }
+.hd-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 48px; margin-top: 24px; }
+.hd-pick p { margin: 0; font-weight: 600; }
+
+/* Segments */
+.hd-segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.hd-seg { position: relative; }
+.hd-seg-media { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--char); }
+.hd-seg-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.04); transition: transform .8s var(--ease); }
+.hd-seg-focus { position: absolute; inset: 0; padding: 22px 24px; background: rgba(35,31,32,.93); color: #fff; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .4s var(--ease), visibility .3s; display: flex; flex-direction: column; justify-content: center; }
+.is-open .hd-seg-focus { opacity: 1; visibility: visible; transform: none; }
+.hd-seg-focus p { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #f4726c; }
+.hd-seg-focus ul, .hd-kit ul { list-style: none; margin: 0; padding: 0; }
+.hd-seg-focus li { padding: 7px 0; border-top: 1px solid rgba(255,255,255,.18); font-size: 15.5px; line-height: 1.4; }
+.hd-seg h3 button { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; width: 100%; text-align: left; background: none; border: 0; padding: 20px 0 0; font: inherit; letter-spacing: inherit; }
+.hd-seg h3 button::after { content: ''; position: absolute; inset: 0; } /* the whole card is the target */
+.hd-seg h3 .plus { margin-top: 6px; color: var(--red); }
+.hd-seg h3 .plus::after { transform: rotate(90deg); }
+.hd-seg.is-open h3 .plus::after { transform: rotate(0); }
+.hd-seg h3 button:focus-visible { outline: none; }
+.hd-seg:has(button:focus-visible) { outline: 2px solid var(--red); outline-offset: 6px; }
+.hd-seg-body { margin: 8px 0 0; color: var(--muted); }
+@media (hover: hover) {
+  .hd-seg:hover .hd-seg-media img { transform: scale(1.04); }
+}
+
+/* Service bay */
+.hd-bay { background: var(--gray); padding: clamp(12px, 2.5vw, 32px); }
+.sb { display: block; width: 100%; height: auto; }
+.sb path, .sb circle, .sb rect { fill: none; stroke: #8d8886; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke .25s, fill .25s; }
+.sb .sb-fill { fill: #fff; }
+.sb .sb-floor { stroke: var(--char); stroke-width: 2; }
+.sb-base path { stroke: var(--line-2); }
+.sb-truck path, .sb-truck circle { stroke: var(--char); }
+.sb-zone { cursor: pointer; outline: none; }
+.sb-zone .sb-hit { fill: transparent; stroke: none; }
+.sb-zone .sb-pin { fill: var(--char); stroke: #fff; stroke-width: 2; }
+.sb-zone text { font: 600 15px var(--body); fill: #fff; text-anchor: middle; pointer-events: none; }
+.sb-zone:hover .sb-art *, .sb-zone.is-on .sb-art * { stroke: var(--red); }
+.sb-zone.is-on .sb-art .sb-fill { fill: #fcefee; }
+.sb-zone:hover .sb-pin, .sb-zone.is-on .sb-pin { fill: var(--red); }
+.sb-zone:focus-visible .sb-pin { stroke: var(--red); stroke-width: 4; }
+.hd-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: 20px; }
+.hd-cat-name { display: flex; align-items: baseline; gap: 14px; }
+.hd-num { flex: none; width: 1.2em; font: 600 14px var(--body); color: var(--muted); }
+.is-open .hd-num { color: var(--red-dark); }
+
+/* Kitting */
+.hd-kit-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.hd-kit-head .h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.05; }
+.hd-kit-head .lead { margin-top: 0; color: #fff; }
+.hd-kit-head p:last-child { margin: 14px 0 0; max-width: 60ch; }
+.hd-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(36px, 4.5vw, 56px) 0; padding: 0; }
+.hd-steps li { position: relative; padding: 20px 16px 0 0; border-top: 1.5px solid var(--red); font: 600 16px/1.3 var(--head); color: #fff; }
+.hd-steps li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; background: var(--red); transform: rotate(45deg) scale(.8); }
+.hd-steps li:last-child { border-top-color: transparent; }
+.hd-kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.hd-kit { background: #fff; color: var(--ink); display: flex; flex-direction: column; }
+.hd-kit-media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--gray-2); }
+.hd-kit-media img { width: 100%; height: 100%; object-fit: cover; }
+.hd-kit-body { padding: clamp(22px, 2.6vw, 34px); }
+.band-dark .hd-kit h3 { color: var(--char); font-size: clamp(21px, 2vw, 26px); }
+.band-dark .hd-kit p { color: #5d5a5a; margin: 10px 0 18px; }
+.hd-kit li { position: relative; padding: 10px 0 10px 20px; border-top: 1px solid #dcdad8; line-height: 1.45; }
+.hd-kit li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; background: var(--red); transform: rotate(45deg); }
+.hd-facility { display: block; width: 100%; height: 100%; }
+.hd-facility path, .hd-facility circle { fill: none; stroke: var(--char); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.hd-facility .f-floor { stroke-width: 2.5; }
+.hd-facility .f-red { stroke: var(--red); stroke-width: 5; stroke-linecap: butt; }
+
+.hd-credits { background: var(--gray); padding-bottom: 20px; font-size: 13px; color: var(--muted); }
+.hd-credits summary { cursor: pointer; padding: 6px 0; width: max-content; }
+.hd-credits p { margin: 4px 0 0; max-width: 90ch; }
+
+@media (max-width: 980px) {
+  /* Text first, then the truck, so the copy never sits on the cab */
+  .hd-hero { min-height: 0; padding: 48px 0 0; display: block;
+    background: #231f20; }
+  .hd-hero::after { content: ''; display: block; margin-top: 32px; aspect-ratio: 1000 / 632; max-height: 420px; width: 100%; background: linear-gradient(#231f20, rgba(35,31,32,0) 22%), url('../assets/heavy-duty/fleet-hero-sm.jpg') 50% 50% / cover no-repeat; }
+  .hd-challenges, .hd-segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hd-ch:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hd-intro, .hd-kit-head { grid-template-columns: minmax(0, 1fr); }
+  .hd-intro img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 720px) {
+  .hd-hero .btn { width: 100%; }
+  .hd-challenges, .hd-segs, .hd-cats, .hd-kits { grid-template-columns: minmax(0, 1fr); }
+  .hd-ch { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+  .hd-ch-top { display: contents; }
+  .hd-ch .hd-icon { grid-row: 1 / 3; }
+  .hd-ch .hd-box { position: absolute; right: 16px; top: 18px; }
+  .hd-ch-name { grid-column: 2; grid-row: 1; padding-right: 32px; font-size: 17px; }
+  .hd-ch-how { grid-column: 2; }
+  .hd-segs { gap: 36px; }
+  .hd-steps { grid-template-columns: minmax(0, 1fr); border-left: 1.5px solid var(--red); margin-left: 5px; }
+  .hd-steps li { border-top: 0; padding: 0 0 16px 22px; }
+  .hd-steps li:last-child { padding-bottom: 0; }
+  .hd-steps li::before { left: -7px; top: 4px; }
+  .hd-bay { margin: 0 calc(-1 * max(4vw, 20px)); padding: 16px 0 16px 16px; overflow-x: auto; }
+  .hd-bay .sb { width: 820px; }
+}
