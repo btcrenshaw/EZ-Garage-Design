@@ -3,16 +3,10 @@
 // van photos were supplied by Brandon. Product categories are
 // representative solution areas, not a statement of specific availability.
 //
-// To swap a photo: drop the new file in src/assets/heavy-duty and change the
-// matching import below. `credit` lists the photographer where the license
-// requires attribution; remove it when a photo is replaced with an owned one.
+// To add a photo: drop the file in src/assets/heavy-duty, import it below and
+// set `photo` and `alt` on the segment or kit. Segment cards are text only until
+// licensed photos are supplied (Brandon, Dec 23, 2026).
 // ---------------------------------------------------------------------------
-import tractorTrailer from '../../assets/heavy-duty/fleet-tractor-trailer.webp';
-import tractors from '../../assets/heavy-duty/fleet-tractors.webp';
-import chassis from '../../assets/heavy-duty/fleet-truck-chassis.webp';
-import wheel from '../../assets/heavy-duty/fleet-wheel.webp';
-import municipal from '../../assets/heavy-duty/fleet-municipal.webp';
-import equipment from '../../assets/heavy-duty/fleet-equipment.webp';
 import technician from '../../assets/heavy-duty/fleet-technician.webp';
 import vans from '../../assets/heavy-duty/fleet-vans.webp';
 
@@ -39,42 +33,37 @@ const heavyDuty = {
   ],
 
   segmentsTitle: 'Built for the Businesses That Keep Commercial Vehicles Moving.',
+  // photo: null shows a text-only card.
   segments: [
     {
-      id: 'private', title: 'Commercial & Private Fleets', photo: tractorTrailer, alt: 'Tractor and trailer parked in a yard at dusk',
+      id: 'private', title: 'Commercial & Private Fleets', photo: null, alt: '',
       body: 'Transportation, logistics, dedicated carriage, distribution and private fleet organizations operating internal maintenance facilities.',
       focus: ['Maintenance purchasing standardization', 'Multi-location procurement', 'Recurring shop supplies', 'Fleet equipment programs'],
-      credit: { by: 'Frank Deanrdo', href: 'https://www.flickr.com/photos/44576730@N06/8388872370' },
     },
     {
-      id: 'service', title: 'Truck & Trailer Service Networks', photo: tractors, alt: 'Drive wheels and frame of a heavy-duty tractor beside other trucks',
+      id: 'service', title: 'Truck & Trailer Service Networks', photo: null, alt: '',
       body: 'Commercial vehicle dealerships, national service organizations, heavy-duty repair facilities and independent truck and trailer maintenance operations.',
       focus: ['Specialty tools and equipment', 'Service bay standardization', 'Technician tool programs', 'Facility equipment packages'],
-      credit: { by: 'jasonwoodhead23', href: 'https://www.flickr.com/photos/woodhead/6328119654' },
     },
     {
-      id: 'leasing', title: 'Fleet Leasing & Rental', photo: chassis, alt: 'White commercial truck chassis awaiting a body',
+      id: 'leasing', title: 'Fleet Leasing & Rental', photo: null, alt: '',
       body: 'Organizations managing commercial vehicle maintenance across geographically distributed rental and leasing networks.',
       focus: ['Standardized maintenance equipment', 'Consistent purchasing programs', 'Facility expansion', 'Recurring operational supplies'],
-      credit: { by: 'Frank Deanrdo', href: 'https://www.flickr.com/photos/44576730@N06/4930587277' },
     },
     {
-      id: 'roadside', title: 'Travel Centers & Roadside Service', photo: wheel, alt: 'Close view of a polished commercial truck wheel and lug nuts',
+      id: 'roadside', title: 'Travel Centers & Roadside Service', photo: null, alt: '',
       body: 'Commercial tire service organizations, truck travel centers, roadside assistance providers and mobile maintenance operations.',
       focus: ['Wheel and tire service equipment', 'Mobile service vehicle builds', 'Portable tools and equipment', 'Standardized service capabilities'],
-      credit: { by: 'John Lustig', href: 'https://www.flickr.com/photos/john_lustig/4788969600' },
     },
     {
-      id: 'municipal', title: 'Municipal & Specialty Fleets', photo: municipal, alt: 'Municipal sewer service truck on a wet street',
+      id: 'municipal', title: 'Municipal & Specialty Fleets', photo: null, alt: '',
       body: 'Waste management, utilities, public transportation, government and vocational fleet organizations.',
       focus: ['Approved purchasing programs', 'Specialized maintenance equipment', 'Purchasing controls', 'Facility and vehicle equipment standardization'],
-      credit: { by: 'Mike Mozart', href: 'https://www.flickr.com/photos/jeepersmedia/16135300992' },
     },
     {
-      id: 'equipment', title: 'Heavy Equipment & Industrial Fleets', photo: equipment, alt: 'Crew servicing an excavator on a construction site',
+      id: 'equipment', title: 'Heavy Equipment & Industrial Fleets', photo: null, alt: '',
       body: 'Construction, equipment rental, industrial maintenance and heavy equipment service organizations.',
       focus: ['Heavy-duty tools and equipment', 'Mobile maintenance operations', 'Specialty service applications', 'Recurring maintenance supplies'],
-      credit: { by: 'Bill Jacobus', href: 'https://www.flickr.com/photos/billjacobus1/123643126' },
     },
   ],
 

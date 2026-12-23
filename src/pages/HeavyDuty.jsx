@@ -82,25 +82,31 @@ function Segments() {
         <Reveal className="section-head">
           <p className="eyebrow">Who we serve</p>
           <h2 id="hs-h" className="h2">{H.segmentsTitle}</h2>
+          <p className="lead">Select your type of operation to see where EZ Garage helps.</p>
         </Reveal>
         <div className="hd-segs">
           {H.segments.map((s, i) => {
             const on = open === s.id;
             return (
               <Reveal as="article" key={s.id} className={`hd-seg ${on ? 'is-open' : ''}`} delay={(i % 3) * 90}>
-                <div className="hd-seg-media">
-                  <img src={s.photo} alt={s.alt} width="840" height="560" loading="lazy" />
-                  <div className="hd-seg-focus" id={`focus-${s.id}`} aria-hidden={!on}>
-                    <p>Where EZ Garage helps</p>
-                    <ul>{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
+                {s.photo && <img className="hd-seg-photo" src={s.photo} alt={s.alt} loading="lazy" />}
+                <div className="hd-seg-card">
+                  <h3 className="h3">
+                    <button aria-expanded={on} aria-controls={`focus-${s.id}`} onClick={() => setOpen(on ? null : s.id)}>
+                      <span>{s.title}</span><span className="plus" aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div className="hd-seg-swap">
+                    <div className="hd-seg-body" aria-hidden={on}>
+                      <p>{s.body}</p>
+                      <span className="hd-seg-cue" aria-hidden="true">Where EZ Garage helps</span>
+                    </div>
+                    <div className="hd-seg-focus" id={`focus-${s.id}`} aria-hidden={!on}>
+                      <p>Where EZ Garage helps</p>
+                      <ul>{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
+                    </div>
                   </div>
                 </div>
-                <h3 className="h3">
-                  <button aria-expanded={on} aria-controls={`focus-${s.id}`} onClick={() => setOpen(on ? null : s.id)}>
-                    <span>{s.title}</span><span className="plus" aria-hidden="true" />
-                  </button>
-                </h3>
-                <p className="hd-seg-body">{s.body}</p>
               </Reveal>
             );
           })}
@@ -183,24 +189,6 @@ function Kitting() {
   );
 }
 
-function Credits() {
-  const credited = H.segments.filter((s) => s.credit);
-  if (!credited.length) return null;
-  return (
-    <div className="hd-credits">
-      <details className="wrap">
-        <summary>Photo credits</summary>
-        <p>
-          {credited.map((s) => (
-            <span key={s.id}>{s.title}: <a href={s.credit.href} target="_blank" rel="noreferrer">{s.credit.by}</a>. </span>
-          ))}
-          Cropped, used under <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.
-        </p>
-      </details>
-    </div>
-  );
-}
-
 export default function HeavyDuty() {
   return (
     <>
@@ -212,7 +200,6 @@ export default function HeavyDuty() {
       <Closing title="Let’s build a program around your fleet."
         text="Tell us about your maintenance locations, the equipment you standardize on and how purchasing works today."
         cta="Connect With Our Team" />
-      <Credits />
     </>
   );
 }
